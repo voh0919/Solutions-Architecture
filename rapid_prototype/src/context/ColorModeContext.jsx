@@ -3,7 +3,7 @@ import { ThemeProvider } from "@mui/material/styles";
 import CssBaseline from "@mui/material/CssBaseline";
 import { buildTheme } from "../theme";
 
-const ColorModeContext = createContext({ mode: "dark", toggleColorMode: () => {} });
+const ColorModeContext = createContext({ mode: "light", toggleColorMode: () => {} });
 
 export function useColorMode() {
   return useContext(ColorModeContext);
@@ -11,7 +11,7 @@ export function useColorMode() {
 
 export function ColorModeProvider({ children }) {
   const [mode, setMode] = useState(
-    () => localStorage.getItem("colorMode") ?? "dark"
+    () => localStorage.getItem("colorMode") ?? "light"
   );
 
   useEffect(() => {

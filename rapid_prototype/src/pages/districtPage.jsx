@@ -101,7 +101,7 @@ export default function DistrictPage() {
               gap: 0.75,
               "&:hover": { color: "var(--sa-text)" },
               "&.Mui-selected": { color: "var(--sa-text)" },
-              "&.Mui-selected svg": { color: "#f28c18" },
+              "&.Mui-selected svg": { color: "var(--sa-accent-text)" },
             },
             "& .MuiTabScrollButton-root": { color: "var(--sa-text-dim)" },
           }}

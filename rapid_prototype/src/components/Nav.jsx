@@ -228,7 +228,7 @@ export default function Nav() {
                     height: 28,
                     borderRadius: "50%",
                     bgcolor: "var(--sa-accent-soft)",
-                    color: "var(--orange)",
+                    color: "var(--sa-accent-text)",
                     display: "grid",
                     placeItems: "center",
                   }}
@@ -285,6 +285,7 @@ export default function Nav() {
                     onClick={(e) => e.stopPropagation()}
                     onChange={toggleColorMode}
                     sx={{ pointerEvents: "none" }}
+                    slotProps={{ input: { "aria-label": "Dark mode" } }}
                   />
                 </MenuItem>
 

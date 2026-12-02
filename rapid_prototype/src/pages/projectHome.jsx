@@ -80,7 +80,7 @@ export default function ProjectHome({ districtSlug, onSelect }) {
           {(info.studentCount || info.gradeRange) && (
             <Box sx={{ display: "flex", gap: 1, mt: 2, flexWrap: "wrap" }}>
               {info.gradeRange && (
-                <Box sx={{ px: 1.25, py: 0.5, borderRadius: 999, bgcolor: "var(--sa-accent-soft)", color: "var(--orange)", fontSize: 13, fontWeight: 600 }}>
+                <Box sx={{ px: 1.25, py: 0.5, borderRadius: 999, bgcolor: "var(--sa-accent-soft)", color: "var(--sa-accent-text)", fontSize: 13, fontWeight: 600 }}>
                   Grades {info.gradeRange}
                 </Box>
               )}
@@ -122,6 +122,9 @@ export default function ProjectHome({ districtSlug, onSelect }) {
                 <Box
                   key={key}
                   onClick={() => onSelect(key)}
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={(e) => e.key === "Enter" && onSelect(key)}
                   sx={{
                     cursor: "pointer",
                     borderRadius: 2.5,
@@ -133,7 +136,7 @@ export default function ProjectHome({ districtSlug, onSelect }) {
                     justifyContent: "space-between",
                     gap: 2,
                     transition: "border-color 150ms ease, background-color 150ms ease",
-                    "&:hover": { borderColor: "#f28c18", bgcolor: "var(--sa-accent-soft)", "& .goArrow": { color: "#f28c18", transform: "translateX(2px)" } },
+                    "&:hover": { borderColor: "#f28c18", bgcolor: "var(--sa-accent-soft)", "& .goArrow": { color: "var(--sa-accent-text)", transform: "translateX(2px)" } },
                   }}
                 >
                   <Box>

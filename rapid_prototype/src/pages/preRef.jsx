@@ -42,6 +42,7 @@ import SendIcon from "@mui/icons-material/Send";
 import DownloadIcon from "@mui/icons-material/Download";
 import FullscreenIcon from "@mui/icons-material/Fullscreen";
 import { useDistricts } from "../hooks/useDistricts";
+import { formatCellDisplay } from "../utils/formatCell";
 
 
 const DISTRICTS = {
@@ -135,9 +136,8 @@ const EditableText = memo(
     editMode,
     updateCell,
   }) => {
-    if (!editMode) return value;
-
     const fieldType = FIELD_TYPES[field] ?? "text";
+    if (!editMode) return field === "priority" ? value : formatCellDisplay(value, fieldType);
 
     return (
       <TextField
@@ -147,7 +147,7 @@ const EditableText = memo(
         fullWidth
         multiline={multiline}
         minRows={minRows}
-        inputProps={{ inputMode: FIELD_INPUT_MODES[fieldType] }}
+        inputProps={{ inputMode: FIELD_INPUT_MODES[fieldType], "aria-label": field }}
         InputProps={{
           disableUnderline: true,
           sx: {
@@ -634,7 +634,7 @@ export default function PreRef({ districtSlug, onBack, onNavigateToPost }) {
     }
   };
 
-  const btnPrimary = { bgcolor: "#f28c18", color: "#fff", fontWeight: 700, textTransform: "none", letterSpacing: 0, boxShadow: "none", borderRadius: 1.5, "&:hover": { bgcolor: "#e07d10", boxShadow: "none" } };
+  const btnPrimary = { bgcolor: "#f28c18", color: "var(--sa-on-accent)", fontWeight: 700, textTransform: "none", letterSpacing: 0, boxShadow: "none", borderRadius: 1.5, "&:hover": { bgcolor: "#e07d10", boxShadow: "none" } };
   const btnDark    = { bgcolor: "var(--sa-btn-dark)", color: "#fff", fontWeight: 600, textTransform: "none", letterSpacing: 0, boxShadow: "none", borderRadius: 1.5, "&:hover": { bgcolor: "var(--sa-btn-dark-hover)", boxShadow: "none" } };
   const btnSubtle  = { bgcolor: "var(--sa-btn-inactive)", color: "var(--sa-btn-inactive-text)", fontWeight: 600, textTransform: "none", letterSpacing: 0, boxShadow: "none", borderRadius: 1.5, "&:hover": { bgcolor: "var(--sa-btn-inactive-hover)", boxShadow: "none" } };
 
@@ -657,7 +657,7 @@ export default function PreRef({ districtSlug, onBack, onNavigateToPost }) {
     if (!isEditing) return val;
 
     const selectedBg = (x) => (x === val ? "primary.main" : "var(--sa-btn-inactive)");
-    const selectedText = (x) => (x === val ? "#fff" : "var(--sa-btn-inactive-text)");
+    const selectedText = (x) => (x === val ? "var(--sa-on-accent)" : "var(--sa-btn-inactive-text)");
     const chipSx = (x) => ({
       px: 1.2,
       py: 0.6,
@@ -709,7 +709,7 @@ export default function PreRef({ districtSlug, onBack, onNavigateToPost }) {
         outlineOffset: isEditing && !isFullscreen ? "2px" : 0,
       }}
     >
-      <TableContainer sx={isFullscreen ? { overflow: "visible" } : {}}>
+      <TableContainer tabIndex={isFullscreen ? undefined : 0} aria-label="Projects table" sx={isFullscreen ? { overflow: "visible" } : { "&:focus-visible": { outline: "2px solid var(--orange)", outlineOffset: -2 } }}>
         <Table
           stickyHeader={isFullscreen}
           sx={{
@@ -936,7 +936,7 @@ export default function PreRef({ districtSlug, onBack, onNavigateToPost }) {
             <Chip
               label="Editing"
               size="small"
-              sx={{ ml: 0.5, bgcolor: "var(--sa-accent-soft)", color: "var(--orange)", fontWeight: 600, letterSpacing: 0 }}
+              sx={{ ml: 0.5, bgcolor: "var(--sa-accent-soft)", color: "var(--sa-accent-text)", fontWeight: 600, letterSpacing: 0 }}
             />
           )}
         </Box>
@@ -957,9 +957,9 @@ export default function PreRef({ districtSlug, onBack, onNavigateToPost }) {
             </>
           ) : (
             <>
-              <Tooltip title={exportingSheet ? "Downloading…" : "Download"}>
+              <Tooltip describeChild title={exportingSheet ? "Downloading…" : "Download"}>
                 <span>
-                  <IconButton onClick={exportToSheets} disabled={exportingSheet} size="small" sx={{ color: "var(--sa-text-dim)", "&:hover": { color: "var(--sa-text)" } }}>
+                  <IconButton onClick={exportToSheets} disabled={exportingSheet} size="small" aria-label="Download" sx={{ color: "var(--sa-text-dim)", "&:hover": { color: "var(--sa-text)" } }}>
                     <DownloadIcon fontSize="small" />
                   </IconButton>
                 </span>
@@ -981,9 +981,9 @@ export default function PreRef({ districtSlug, onBack, onNavigateToPost }) {
         <Box sx={{ display: { xs: "flex", md: "none" }, alignItems: "center", gap: 0.5 }}>
           {!editMode && (
             <>
-              <Tooltip title="Download">
+              <Tooltip describeChild title="Download">
                 <span>
-                  <IconButton onClick={exportToSheets} disabled={exportingSheet} size="small" sx={{ color: "var(--sa-text-dim)" }}>
+                  <IconButton onClick={exportToSheets} disabled={exportingSheet} size="small" aria-label="Download" sx={{ color: "var(--sa-text-dim)" }}>
                     <DownloadIcon fontSize="small" />
                   </IconButton>
                 </span>
@@ -996,7 +996,7 @@ export default function PreRef({ districtSlug, onBack, onNavigateToPost }) {
             </>
           )}
           <Tooltip title="Filter">
-            <IconButton onClick={openFilterMenu} size="small" sx={{ color: filterOpen ? "#f28c18" : "var(--sa-text-dim)" }}>
+            <IconButton onClick={openFilterMenu} size="small" sx={{ color: filterOpen ? "var(--sa-accent-text)" : "var(--sa-text-dim)" }}>
               <FilterListIcon fontSize="small" />
             </IconButton>
           </Tooltip>
@@ -1099,6 +1099,7 @@ export default function PreRef({ districtSlug, onBack, onNavigateToPost }) {
         <Tooltip title={editMode ? "Open fullscreen editor" : "Open fullscreen view"}>
           <IconButton
             onClick={openFullscreen}
+            aria-label="Open table full screen"
             size="small"
             sx={{
               position: "absolute",
@@ -1180,7 +1181,7 @@ export default function PreRef({ districtSlug, onBack, onNavigateToPost }) {
                 startIcon={<DoneIcon />}
                 onClick={handleFullscreenDone}
                 disabled={fullscreenSaving}
-                sx={{ bgcolor: "#f28c18", color: "#fff", fontWeight: 700, letterSpacing: 0.4, px: 2.5, flexShrink: 0, boxShadow: "none", "&:hover": { bgcolor: "#e07d10", boxShadow: "none" } }}
+                sx={{ bgcolor: "#f28c18", color: "var(--sa-on-accent)", fontWeight: 700, letterSpacing: 0.4, px: 2.5, flexShrink: 0, boxShadow: "none", "&:hover": { bgcolor: "#e07d10", boxShadow: "none" } }}
               >
                 {fullscreenSaving ? "Saving…" : "Save & Close"}
               </Button>
@@ -1191,7 +1192,7 @@ export default function PreRef({ districtSlug, onBack, onNavigateToPost }) {
                 variant="contained"
                 startIcon={<EditIcon />}
                 onClick={() => setEditMode(true)}
-                sx={{ bgcolor: "#f28c18", color: "#fff", fontWeight: 700, letterSpacing: 0.4, px: 2.5, flexShrink: 0, boxShadow: "none", "&:hover": { bgcolor: "#e07d10", boxShadow: "none" } }}
+                sx={{ bgcolor: "#f28c18", color: "var(--sa-on-accent)", fontWeight: 700, letterSpacing: 0.4, px: 2.5, flexShrink: 0, boxShadow: "none", "&:hover": { bgcolor: "#e07d10", boxShadow: "none" } }}
               >
                 Edit
               </Button>
@@ -1206,7 +1207,7 @@ export default function PreRef({ districtSlug, onBack, onNavigateToPost }) {
         </Box>
 
         {/* Table fills the rest */}
-        <Box sx={{ flex: 1, overflow: "auto" }}>
+        <Box tabIndex={0} aria-label="Projects table" sx={{ flex: 1, overflow: "auto", "&:focus-visible": { outline: "none" } }}>
           {renderTable(editMode, true)}
         </Box>
       </Dialog>
@@ -1225,7 +1226,7 @@ export default function PreRef({ districtSlug, onBack, onNavigateToPost }) {
             This will transfer all <strong>included (Y)</strong> rows from Pre-Referendum
             directly into the Post-Referendum table for <strong>{districtName}</strong>.
           </DialogContentText>
-          <DialogContentText sx={{ fontSize: 13, opacity: 0.75, mb: 1 }}>
+          <DialogContentText sx={{ fontSize: 13, color: "text.secondary", mb: 1 }}>
             The following fields will be mapped automatically:
           </DialogContentText>
           <Box component="ul" sx={{ fontSize: 13, pl: 2.5, mt: 0, mb: 1.5, opacity: 0.85 }}>
@@ -1234,7 +1235,7 @@ export default function PreRef({ districtSlug, onBack, onNavigateToPost }) {
             <li>Project → Project</li>
             <li>Qty, Unit, Cost → Qty, Unit, Cost</li>
           </Box>
-          <DialogContentText sx={{ fontSize: 13, opacity: 0.75, mb: 1 }}>
+          <DialogContentText sx={{ fontSize: 13, color: "text.secondary", mb: 1 }}>
             The following Post-Referendum fields will be left blank and can be filled in later:
           </DialogContentText>
           <Box component="ul" sx={{ fontSize: 13, pl: 2.5, mt: 0, mb: 1, opacity: 0.85 }}>
@@ -1258,7 +1259,7 @@ export default function PreRef({ districtSlug, onBack, onNavigateToPost }) {
             variant="contained"
             onClick={handleExport}
             disabled={exporting}
-            sx={{ bgcolor: "#f28c18", color: "#fff", fontWeight: 700, letterSpacing: 0.4, boxShadow: "none", "&:hover": { bgcolor: "#e07d10", boxShadow: "none" } }}
+            sx={{ bgcolor: "#f28c18", color: "var(--sa-on-accent)", fontWeight: 700, letterSpacing: 0.4, boxShadow: "none", "&:hover": { bgcolor: "#e07d10", boxShadow: "none" } }}
           >
             {exporting ? "Exporting…" : "Confirm Export"}
           </Button>

@@ -25,7 +25,7 @@ export default function App() {
   return (
     <DistrictsProvider>
       <Routes>
-        <Route path="/login" element={<Login />} />
+        <Route path="/login" element={<ColorModeProvider><Login /></ColorModeProvider>} />
 
         <Route element={<ProtectedLayout />}>
           <Route path="/" element={<Navigate to="/login" replace />} />

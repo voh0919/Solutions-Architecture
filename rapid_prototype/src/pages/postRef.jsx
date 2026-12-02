@@ -45,6 +45,7 @@ import CheckIcon from "@mui/icons-material/Check";
 import DeleteIcon from "@mui/icons-material/Delete";
 import FullscreenIcon from "@mui/icons-material/Fullscreen";
 import { useDistricts } from "../hooks/useDistricts";
+import { formatCellDisplay } from "../utils/formatCell";
 
 
 const DISTRICTS = {
@@ -289,13 +290,14 @@ const EditableText = memo(function EditableText({
   const fieldType = POST_FIELD_TYPES[field] ?? "text";
 
   if (!editMode) {
-    return fieldType === "date" ? formatDate(value) : value;
+    return fieldType === "date" ? formatDate(value) : formatCellDisplay(value, fieldType);
   }
 
   if (fieldType === "date") {
     return (
       <input
         type="date"
+        aria-label={field}
         value={value ?? ""}
         onChange={(e) => updateCell(rowId, field, e.target.value)}
         style={{
@@ -322,7 +324,7 @@ const EditableText = memo(function EditableText({
       fullWidth
       multiline={multiline}
       minRows={minRows}
-      inputProps={{ inputMode: FIELD_INPUT_MODES[fieldType] }}
+      inputProps={{ inputMode: FIELD_INPUT_MODES[fieldType], "aria-label": field }}
       InputProps={{
         disableUnderline: true,
         sx: {
@@ -670,7 +672,7 @@ export default function PostRef({ districtSlug, onBack }) {
     );
   };
 
-  const btnPrimary = { bgcolor: "#f28c18", color: "#fff", fontWeight: 700, textTransform: "none", letterSpacing: 0, boxShadow: "none", borderRadius: 1.5, "&:hover": { bgcolor: "#e07d10", boxShadow: "none" } };
+  const btnPrimary = { bgcolor: "#f28c18", color: "var(--sa-on-accent)", fontWeight: 700, textTransform: "none", letterSpacing: 0, boxShadow: "none", borderRadius: 1.5, "&:hover": { bgcolor: "#e07d10", boxShadow: "none" } };
   const btnDark    = { bgcolor: "var(--sa-btn-dark)", color: "#fff", fontWeight: 600, textTransform: "none", letterSpacing: 0, boxShadow: "none", borderRadius: 1.5, "&:hover": { bgcolor: "var(--sa-btn-dark-hover)", boxShadow: "none" } };
   const btnSubtle  = { bgcolor: "var(--sa-btn-inactive)", color: "var(--sa-btn-inactive-text)", fontWeight: 600, textTransform: "none", letterSpacing: 0, boxShadow: "none", borderRadius: 1.5, "&:hover": { bgcolor: "var(--sa-btn-inactive-hover)", boxShadow: "none" } };
 
@@ -719,7 +721,7 @@ export default function PostRef({ districtSlug, onBack }) {
         outlineOffset: isEditing && !isFullscreen ? "2px" : 0,
       }}
     >
-      <TableContainer sx={isFullscreen ? { overflow: "visible" } : {}}>
+      <TableContainer tabIndex={isFullscreen ? undefined : 0} aria-label="Projects table" sx={isFullscreen ? { overflow: "visible" } : { "&:focus-visible": { outline: "2px solid var(--orange)", outlineOffset: -2 } }}>
         <Table
           stickyHeader={isFullscreen}
           sx={{
@@ -871,6 +873,7 @@ export default function PostRef({ districtSlug, onBack }) {
                         <Select
                           size="small"
                           displayEmpty
+                          inputProps={{ "aria-label": "Category" }}
                           value={r.category || ""}
                           onChange={(e) => updateCell(r.id, "category", e.target.value)}
                           sx={{
@@ -1007,7 +1010,7 @@ export default function PostRef({ districtSlug, onBack }) {
             <Chip
               label="Editing"
               size="small"
-              sx={{ ml: 0.5, bgcolor: "var(--sa-accent-soft)", color: "var(--orange)", fontWeight: 600, letterSpacing: 0 }}
+              sx={{ ml: 0.5, bgcolor: "var(--sa-accent-soft)", color: "var(--sa-accent-text)", fontWeight: 600, letterSpacing: 0 }}
             />
           )}
         </Box>
@@ -1034,9 +1037,9 @@ export default function PostRef({ districtSlug, onBack }) {
             </>
           ) : (
             <>
-              <Tooltip title={exporting ? "Downloading…" : "Download"}>
+              <Tooltip describeChild title={exporting ? "Downloading…" : "Download"}>
                 <span>
-                  <IconButton onClick={exportToSheets} disabled={exporting} size="small" sx={{ color: "var(--sa-text-dim)", "&:hover": { color: "var(--sa-text)" } }}>
+                  <IconButton onClick={exportToSheets} disabled={exporting} size="small" aria-label="Download" sx={{ color: "var(--sa-text-dim)", "&:hover": { color: "var(--sa-text)" } }}>
                     <DownloadIcon fontSize="small" />
                   </IconButton>
                 </span>
@@ -1055,16 +1058,16 @@ export default function PostRef({ districtSlug, onBack }) {
         {/* Mobile buttons */}
         <Box sx={{ display: { xs: "flex", md: "none" }, alignItems: "center", gap: 0.5 }}>
           {!editMode && (
-            <Tooltip title="Download">
+            <Tooltip describeChild title="Download">
               <span>
-                <IconButton onClick={exportToSheets} disabled={exporting} size="small" sx={{ color: "var(--sa-text-dim)" }}>
+                <IconButton onClick={exportToSheets} disabled={exporting} size="small" aria-label="Download" sx={{ color: "var(--sa-text-dim)" }}>
                   <DownloadIcon fontSize="small" />
                 </IconButton>
               </span>
             </Tooltip>
           )}
           <Tooltip title="Filter">
-            <IconButton onClick={openFilterMenu} size="small" sx={{ color: filterOpen ? "#f28c18" : "var(--sa-text-dim)" }}>
+            <IconButton onClick={openFilterMenu} size="small" sx={{ color: filterOpen ? "var(--sa-accent-text)" : "var(--sa-text-dim)" }}>
               <FilterListIcon fontSize="small" />
             </IconButton>
           </Tooltip>
@@ -1216,6 +1219,7 @@ export default function PostRef({ districtSlug, onBack }) {
         <Tooltip title={editMode ? "Open fullscreen editor" : "Open fullscreen view"}>
           <IconButton
             onClick={openFullscreen}
+            aria-label="Open table full screen"
             size="small"
             sx={{
               position: "absolute",
@@ -1307,7 +1311,7 @@ export default function PostRef({ districtSlug, onBack }) {
                 startIcon={<DoneIcon />}
                 onClick={handleFullscreenDone}
                 disabled={fullscreenSaving}
-                sx={{ bgcolor: "#f28c18", color: "#fff", fontWeight: 700, letterSpacing: 0.4, px: 2.5, flexShrink: 0, boxShadow: "none", "&:hover": { bgcolor: "#e07d10", boxShadow: "none" } }}
+                sx={{ bgcolor: "#f28c18", color: "var(--sa-on-accent)", fontWeight: 700, letterSpacing: 0.4, px: 2.5, flexShrink: 0, boxShadow: "none", "&:hover": { bgcolor: "#e07d10", boxShadow: "none" } }}
               >
                 {fullscreenSaving ? "Saving…" : "Save & Close"}
               </Button>
@@ -1318,7 +1322,7 @@ export default function PostRef({ districtSlug, onBack }) {
                 variant="contained"
                 startIcon={<EditIcon />}
                 onClick={() => setEditMode(true)}
-                sx={{ bgcolor: "#f28c18", color: "#fff", fontWeight: 700, letterSpacing: 0.4, px: 2.5, flexShrink: 0, boxShadow: "none", "&:hover": { bgcolor: "#e07d10", boxShadow: "none" } }}
+                sx={{ bgcolor: "#f28c18", color: "var(--sa-on-accent)", fontWeight: 700, letterSpacing: 0.4, px: 2.5, flexShrink: 0, boxShadow: "none", "&:hover": { bgcolor: "#e07d10", boxShadow: "none" } }}
               >
                 Edit
               </Button>
@@ -1377,7 +1381,7 @@ export default function PostRef({ districtSlug, onBack }) {
         </Box>
 
         {/* Table fills the rest */}
-        <Box sx={{ flex: 1, overflow: "auto" }}>
+        <Box tabIndex={0} aria-label="Projects table" sx={{ flex: 1, overflow: "auto", "&:focus-visible": { outline: "none" } }}>
           {renderTable(editMode, true)}
         </Box>
       </Dialog>
@@ -1427,7 +1431,7 @@ export default function PostRef({ districtSlug, onBack }) {
                       transition: "all 0.15s",
                     }}
                   >
-                    {enabled && <CheckIcon sx={{ fontSize: 13, color: "#fff" }} />}
+                    {enabled && <CheckIcon sx={{ fontSize: 13, color: "var(--sa-on-accent)" }} />}
                   </Box>
                   <Typography sx={{ fontSize: 12, fontWeight: 700, letterSpacing: 0.3, color: enabled ? style.accent : "text.secondary" }}>
                     {cat}

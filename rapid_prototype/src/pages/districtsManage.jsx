@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link as RouterLink } from "react-router-dom";
 
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
@@ -10,6 +10,7 @@ import IconButton from "@mui/material/IconButton";
 import ListItemIcon from "@mui/material/ListItemIcon";
 import ListItemText from "@mui/material/ListItemText";
 import Menu from "@mui/material/Menu";
+import ListSubheader from "@mui/material/ListSubheader";
 import MenuItem from "@mui/material/MenuItem";
 import Autocomplete from "@mui/material/Autocomplete";
 import TextField from "@mui/material/TextField";
@@ -44,7 +45,7 @@ const inputSx = (extraInputSx = {}) => ({
     "&.Mui-focused fieldset": { borderColor: "#f28c18" },
   },
   "& .MuiInputLabel-root": { color: "var(--sa-text-muted)", fontSize: 12, letterSpacing: 0.2 },
-  "& .MuiInputLabel-root.Mui-focused": { color: "#f28c18" },
+  "& .MuiInputLabel-root.Mui-focused": { color: "var(--sa-accent-text)" },
   "& input": { color: "var(--sa-text)", ...extraInputSx },
   "& input::placeholder": { color: "var(--sa-text-muted)", opacity: 1 },
   "& textarea": { color: "var(--sa-text)" },
@@ -285,7 +286,7 @@ export default function DistrictsManage() {
         </Typography>
         <Typography sx={{ color: "var(--sa-text-muted)", fontSize: 13, textAlign: "right", lineHeight: 1.6 }}>
           {districts.length} district{districts.length !== 1 ? "s" : ""}<br />
-          <span style={{ fontSize: 11, opacity: 0.7 }}>
+          <span style={{ fontSize: 12 }}>
             {favorites.size > 0 ? `${favorites.size} favorited in nav` : <><StarBorderIcon sx={{ fontSize: 12, verticalAlign: "middle", mb: "1px" }} /> to pin to nav</>}
           </span>
         </Typography>
@@ -312,7 +313,7 @@ export default function DistrictsManage() {
           bgcolor: "rgba(242,140,24,0.15)",
           display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0,
         }}>
-          <AddIcon sx={{ color: "#f28c18", fontSize: 20 }} />
+          <AddIcon sx={{ color: "var(--sa-accent-text)", fontSize: 20 }} />
         </Box>
         <Box>
           <Typography sx={{ color: "var(--sa-text)", fontWeight: 600, fontSize: 15 }}>
@@ -333,7 +334,7 @@ export default function DistrictsManage() {
         PaperProps={{ sx: { borderRadius: 3, bgcolor: "var(--sa-base)" } }}
       >
         <Box sx={{ bgcolor: "var(--sa-card-header)", px: 3, py: 2.5, display: "flex", alignItems: "center", gap: 1.5 }}>
-          <DomainAddIcon sx={{ color: "#f28c18", fontSize: 22, flexShrink: 0 }} />
+          <DomainAddIcon sx={{ color: "var(--sa-accent-text)", fontSize: 22, flexShrink: 0 }} />
           <Typography sx={{ color: "var(--sa-text)", fontWeight: 600, fontSize: 18, letterSpacing: "-0.01em" }}>
             New district
           </Typography>
@@ -419,7 +420,7 @@ export default function DistrictsManage() {
             multiline
             minRows={4}
             disabled={adding}
-            sx={{ ...inputSx(), "& .MuiOutlinedInput-root": { bgcolor: "var(--sa-input-bg)", borderRadius: 2, "& fieldset": { borderColor: "var(--sa-input-border)" }, "&:hover fieldset": { borderColor: "var(--sa-input-border-hover)" }, "&.Mui-focused fieldset": { borderColor: "#f28c18" } }, "& .MuiInputLabel-root": { color: "var(--sa-text-muted)", fontSize: 12, letterSpacing: 0.2 }, "& .MuiInputLabel-root.Mui-focused": { color: "#f28c18" }, "& textarea": { color: "var(--sa-text)", fontSize: 13, letterSpacing: 0, lineHeight: 1.8 }, "& textarea::placeholder": { color: "var(--sa-text-muted)", opacity: 1 } }}
+            sx={{ ...inputSx(), "& .MuiOutlinedInput-root": { bgcolor: "var(--sa-input-bg)", borderRadius: 2, "& fieldset": { borderColor: "var(--sa-input-border)" }, "&:hover fieldset": { borderColor: "var(--sa-input-border-hover)" }, "&.Mui-focused fieldset": { borderColor: "#f28c18" } }, "& .MuiInputLabel-root": { color: "var(--sa-text-muted)", fontSize: 12, letterSpacing: 0.2 }, "& .MuiInputLabel-root.Mui-focused": { color: "var(--sa-accent-text)" }, "& textarea": { color: "var(--sa-text)", fontSize: 13, letterSpacing: 0, lineHeight: 1.8 }, "& textarea::placeholder": { color: "var(--sa-text-muted)", opacity: 1 } }}
           />
 
           <Box sx={{ display: "flex", justifyContent: "flex-end", gap: 1.5, mt: 0.5 }}>
@@ -433,7 +434,7 @@ export default function DistrictsManage() {
               disabled={adding || !newName.trim()}
               startIcon={adding ? <CircularProgress size={14} sx={{ color: "rgba(255,255,255,0.7)" }} /> : <AddIcon />}
               sx={{
-                bgcolor: "#f28c18", color: "#fff", fontWeight: 700, letterSpacing: 0.4, px: 3,
+                bgcolor: "#f28c18", color: "var(--sa-on-accent)", fontWeight: 700, letterSpacing: 0.4, px: 3,
                 boxShadow: "none",
                 "&:hover": { bgcolor: "#e07d10", boxShadow: "none" },
                 "&.Mui-disabled": { bgcolor: "rgba(242,140,24,0.25)", color: "rgba(255,255,255,0.4)" },
@@ -451,10 +452,10 @@ export default function DistrictsManage() {
           All districts
         </Typography>
 
-        {loading && <Typography sx={{ color: "var(--sa-text-muted)", fontSize: 13, letterSpacing: 0.3 }}>Loading…</Typography>}
+        {loading && <Typography sx={{ color: "var(--sa-text-muted)", fontSize: 14 }}>Loading…</Typography>}
         {!loading && districts.length === 0 && (
-          <Typography sx={{ color: "var(--sa-text-muted)", fontSize: 13, letterSpacing: 0.3 }}>
-            No districts yet. Click "New District" to add one.
+          <Typography sx={{ color: "var(--sa-text-muted)", fontSize: 14 }}>
+            No districts yet. Use "New district" above to add one.
           </Typography>
         )}
 
@@ -462,12 +463,10 @@ export default function DistrictsManage() {
           {districts.map((d) => (
             <Box key={d.slug}
               onClick={() => navigate(`/${d.slug}`)}
-              role="button"
-              tabIndex={0}
-              onKeyDown={(e) => e.key === "Enter" && navigate(`/${d.slug}`)}
               sx={{
-                display: "flex", alignItems: "center", gap: 1.5,
-                px: 2.5, py: 1.5, borderRadius: 2.5,
+                display: "flex", alignItems: "center", gap: { xs: 0.25, sm: 1.5 },
+                px: { xs: 1.5, sm: 2.5 }, py: 1.5, borderRadius: 2.5,
+                "& .MuiIconButton-root": { p: { xs: 0.75, sm: 1 } },
                 bgcolor: "transparent",
                 border: "1px solid var(--sa-border)",
                 cursor: "pointer",
@@ -475,7 +474,15 @@ export default function DistrictsManage() {
                 "&:hover": { borderColor: "#f28c18", bgcolor: "var(--sa-accent-soft)" },
               }}>
               <Box sx={{ flex: 1 }}>
-                <Typography sx={{ color: "var(--sa-text)", fontWeight: 600, fontSize: 15 }}>
+                <Typography
+                  component={RouterLink}
+                  to={`/${d.slug}`}
+                  onClick={(e) => e.stopPropagation()}
+                  sx={{
+                    color: "var(--sa-text)", fontWeight: 600, fontSize: 15, textDecoration: "none",
+                    "&:focus-visible": { outline: "2px solid var(--orange)", outlineOffset: 2, borderRadius: 1 },
+                  }}
+                >
                   {d.name}
                 </Typography>
                 <Typography sx={{ color: "var(--sa-text-muted)", fontSize: 12, mt: 0.25, fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace" }}>
@@ -491,7 +498,7 @@ export default function DistrictsManage() {
                 <IconButton onClick={(e) => { e.stopPropagation(); toggleFavorite(d.slug); }}
                   aria-label={favorites.has(d.slug) ? `Unfavorite ${d.name}` : `Favorite ${d.name}`}
                   sx={{ borderRadius: 2, color: favorites.has(d.slug) ? "#f28c18" : "var(--sa-text-muted)",
-                    "&:hover": { color: "#f28c18", bgcolor: "rgba(242,140,24,0.1)" } }}>
+                    "&:hover": { color: "var(--sa-accent-text)", bgcolor: "rgba(242,140,24,0.1)" } }}>
                   {favorites.has(d.slug) ? <StarIcon fontSize="small" /> : <StarBorderIcon fontSize="small" />}
                 </IconButton>
               </Tooltip>
@@ -499,7 +506,7 @@ export default function DistrictsManage() {
               <IconButton onClick={(e) => { e.stopPropagation(); openEdit(d); }}
                 aria-label={`Edit ${d.name}`}
                 sx={{ borderRadius: 2, color: "var(--sa-text-dim)",
-                  "&:hover": { color: "#f28c18", bgcolor: "rgba(242,140,24,0.1)" } }}>
+                  "&:hover": { color: "var(--sa-accent-text)", bgcolor: "rgba(242,140,24,0.1)" } }}>
                 <EditIcon fontSize="small" />
               </IconButton>
 
@@ -533,11 +540,13 @@ export default function DistrictsManage() {
           border: "1px solid var(--sa-border)",
         }}}
       >
-        <Box sx={{ px: 2, pt: 1.5, pb: 0.5 }}>
-          <Typography sx={{ fontSize: 11, fontWeight: 700, letterSpacing: 0.5, color: "var(--sa-text-muted)" }}>
-            Export data
-          </Typography>
-        </Box>
+        <ListSubheader
+          role="presentation"
+          disableSticky
+          sx={{ px: 2, pt: 1, pb: 0.5, lineHeight: 1.5, bgcolor: "transparent", fontSize: 12, fontWeight: 600, color: "var(--sa-text-muted)" }}
+        >
+          Export data
+        </ListSubheader>
 
         <SpinnerMenuItem
           icon={<FolderZipIcon fontSize="small" />}
@@ -594,7 +603,7 @@ export default function DistrictsManage() {
         PaperProps={{ sx: { borderRadius: 3, bgcolor: "var(--sa-base)" } }}
       >
         <Box sx={{ bgcolor: "var(--sa-card-header)", px: 3, py: 2.5, display: "flex", alignItems: "center", gap: 2 }}>
-          <EditIcon sx={{ color: "#f28c18", fontSize: 26, flexShrink: 0 }} />
+          <EditIcon sx={{ color: "var(--sa-accent-text)", fontSize: 26, flexShrink: 0 }} />
           <Typography sx={{ color: "var(--sa-text)", fontWeight: 700, fontSize: 17, letterSpacing: 0.4, flex: 1 }}>
             Edit district
           </Typography>
@@ -631,7 +640,7 @@ export default function DistrictsManage() {
             multiline
             minRows={3}
             disabled={editSaving}
-            sx={{ ...inputSx(), "& .MuiOutlinedInput-root": { bgcolor: "var(--sa-input-bg)", borderRadius: 2, "& fieldset": { borderColor: "var(--sa-input-border)" }, "&:hover fieldset": { borderColor: "var(--sa-input-border-hover)" }, "&.Mui-focused fieldset": { borderColor: "#f28c18" } }, "& .MuiInputLabel-root": { color: "var(--sa-text-muted)", fontSize: 12, letterSpacing: 0.2 }, "& .MuiInputLabel-root.Mui-focused": { color: "#f28c18" }, "& textarea": { color: "var(--sa-text)", fontSize: 13, letterSpacing: 0, lineHeight: 1.7 } }}
+            sx={{ ...inputSx(), "& .MuiOutlinedInput-root": { bgcolor: "var(--sa-input-bg)", borderRadius: 2, "& fieldset": { borderColor: "var(--sa-input-border)" }, "&:hover fieldset": { borderColor: "var(--sa-input-border-hover)" }, "&.Mui-focused fieldset": { borderColor: "#f28c18" } }, "& .MuiInputLabel-root": { color: "var(--sa-text-muted)", fontSize: 12, letterSpacing: 0.2 }, "& .MuiInputLabel-root.Mui-focused": { color: "var(--sa-accent-text)" }, "& textarea": { color: "var(--sa-text)", fontSize: 13, letterSpacing: 0, lineHeight: 1.7 } }}
           />
 
           <Box sx={{ display: "flex", justifyContent: "flex-end", gap: 1.5, mt: 0.5 }}>
@@ -645,7 +654,7 @@ export default function DistrictsManage() {
               disabled={editSaving || !editName.trim()}
               startIcon={editSaving ? <CircularProgress size={14} sx={{ color: "rgba(255,255,255,0.7)" }} /> : <SaveIcon />}
               sx={{
-                bgcolor: "#f28c18", color: "#fff", fontWeight: 700, letterSpacing: 0.4, px: 3,
+                bgcolor: "#f28c18", color: "var(--sa-on-accent)", fontWeight: 700, letterSpacing: 0.4, px: 3,
                 boxShadow: "none",
                 "&:hover": { bgcolor: "#e07d10", boxShadow: "none" },
                 "&.Mui-disabled": { bgcolor: "rgba(242,140,24,0.25)", color: "rgba(255,255,255,0.4)" },
@@ -691,7 +700,7 @@ export default function DistrictsManage() {
 
           <Box sx={{ bgcolor: "rgba(211,47,47,0.07)", border: "1px solid rgba(211,47,47,0.3)",
             borderRadius: 2.5, px: 2.5, py: 2, mb: 3 }}>
-            <Typography sx={{ color: "error.main", fontSize: 13, fontWeight: 600, mb: 1.5 }}>
+            <Typography sx={{ color: "var(--sa-danger-text)", fontSize: 13, fontWeight: 600, mb: 1.5 }}>
               The following will be permanently erased:
             </Typography>
             {[
@@ -717,7 +726,7 @@ export default function DistrictsManage() {
           <Divider sx={{ borderColor: "var(--sa-border-dim)", my: 3 }} />
 
           <Typography sx={{ color: "var(--sa-text-dim)", fontSize: 13, letterSpacing: 0, mb: 1 }}>
-            Type <strong style={{ color: "#f28c18" }}>{confirmName}</strong> to confirm:
+            Type <strong style={{ color: "var(--sa-accent-text)" }}>{confirmName}</strong> to confirm:
           </Typography>
           <TextField
             value={confirmInput}

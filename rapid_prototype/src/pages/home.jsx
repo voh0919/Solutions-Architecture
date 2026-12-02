@@ -38,7 +38,7 @@ export default function Home() {
       >
         <Box sx={{ position: "absolute", inset: "0 0 auto 0", height: 3, bgcolor: "var(--orange)" }} />
         <Box sx={{ maxWidth: 620 }}>
-          <Typography sx={{ fontSize: 12, fontWeight: 600, letterSpacing: "0.08em", textTransform: "uppercase", color: "var(--orange)" }}>
+          <Typography sx={{ fontSize: 12, fontWeight: 600, letterSpacing: "0.08em", textTransform: "uppercase", color: "var(--sa-accent-text)" }}>
             Solutions Architecture
           </Typography>
           <Typography
@@ -76,6 +76,14 @@ export default function Home() {
           <Typography sx={{ fontSize: 13, fontWeight: 600, color: "var(--sa-text)" }}>Districts</Typography>
           <Typography sx={{ fontSize: 13, color: "var(--sa-text-muted)" }}>{sortedDistricts.length}</Typography>
         </Box>
+        {sortedDistricts.length === 0 && (
+          <Box sx={{ bgcolor: "var(--sa-card)", boxShadow: "var(--sa-shadow)", borderRadius: 2.5, p: 4, textAlign: "center" }}>
+            <Typography sx={{ fontWeight: 600, color: "var(--sa-text)" }}>No districts yet</Typography>
+            <Typography sx={{ mt: 0.5, fontSize: 14, color: "var(--sa-text-muted)" }}>
+              Add your first district from Manage Districts.
+            </Typography>
+          </Box>
+        )}
         {sortedDistricts.length > 0 && (
           <Box
             sx={{
@@ -88,6 +96,10 @@ export default function Home() {
               <Box
                 key={d.slug}
                 onClick={() => navigate(`/${d.slug}`)}
+                role="link"
+                tabIndex={0}
+                aria-label={`Open ${d.name}`}
+                onKeyDown={(e) => e.key === "Enter" && navigate(`/${d.slug}`)}
                 sx={{
                   cursor: "pointer",
                   minWidth: 0,
@@ -102,7 +114,7 @@ export default function Home() {
                   "&:hover": {
                     boxShadow: "0 0 0 1px var(--orange), 0 8px 24px rgba(0,0,0,0.12)",
                     transform: "translateY(-1px)",
-                    "& .goArrow": { color: "var(--orange)", transform: "translateX(2px)" },
+                    "& .goArrow": { color: "var(--sa-accent-text)", transform: "translateX(2px)" },
                   },
                 }}
               >
@@ -115,7 +127,7 @@ export default function Home() {
                     display: "grid",
                     placeItems: "center",
                     bgcolor: "var(--sa-accent-soft)",
-                    color: "var(--orange)",
+                    color: "var(--sa-accent-text)",
                     fontWeight: 700,
                     fontSize: 16,
                   }}

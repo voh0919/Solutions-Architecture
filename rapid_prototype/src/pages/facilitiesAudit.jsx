@@ -242,7 +242,7 @@ export default function FacilitiesAudit({ districtSlug, onBack, onNavigateToPre 
             variant="contained"
             startIcon={<AddIcon />}
             onClick={() => setUploadOpen(true)}
-            sx={{ bgcolor: "#f28c18", color: "#fff", "&:hover": { bgcolor: "#e07d10" } }}
+            sx={{ bgcolor: "#f28c18", color: "var(--sa-on-accent)", "&:hover": { bgcolor: "#e07d10" } }}
           >
             Add document
           </Button>
@@ -286,7 +286,7 @@ export default function FacilitiesAudit({ districtSlug, onBack, onNavigateToPre 
                       display: "grid",
                       placeItems: "center",
                       bgcolor: "var(--sa-accent-soft)",
-                      color: "#f28c18",
+                      color: "var(--sa-accent-text)",
                     }}
                   >
                     <DescriptionOutlinedIcon sx={{ fontSize: 18 }} />

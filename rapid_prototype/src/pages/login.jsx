@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { useAuth0 } from "@auth0/auth0-react";
 
 import logo from "../assets/logo.png";
+import { useColorMode } from "../context/ColorModeContext";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import Paper from "@mui/material/Paper";
@@ -11,6 +12,7 @@ import Typography from "@mui/material/Typography";
 import Divider from "@mui/material/Divider";
 
 export default function Login() {
+  const { mode } = useColorMode();
   const navigate = useNavigate();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -46,14 +48,14 @@ export default function Login() {
           p: { xs: 3, sm: 4.5 },
           borderRadius: 4,
           border: "1px solid var(--sa-border)",
-          boxShadow: "0 24px 48px rgba(0,0,0,0.35)",
+          boxShadow: mode === "dark" ? "0 24px 48px rgba(0,0,0,0.35)" : "0 24px 48px rgba(16,24,40,0.10)",
         }}
       >
         <Box
           component="img"
           src={logo}
           alt="Solutions Architecture"
-          sx={{ height: 30, display: "block", mx: "auto", mb: 3, filter: "brightness(0) invert(1)", opacity: 0.92 }}
+          sx={{ height: 30, display: "block", mx: "auto", mb: 3, filter: mode === "dark" ? "brightness(0) invert(1)" : "none", opacity: mode === "dark" ? 0.92 : 1 }}
         />
         <Typography component="h1" sx={{ textAlign: "center", fontWeight: 700, fontSize: 22, letterSpacing: "-0.015em" }}>
           Log in
@@ -85,7 +87,7 @@ export default function Login() {
             variant="contained"
             type="submit"
             size="large"
-            sx={{ mt: 3, py: 1.25, color: "#fff" }}
+            sx={{ mt: 3, py: 1.25 }}
           >
             Log In
           </Button>

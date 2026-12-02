@@ -5,12 +5,12 @@ const ORANGE = "#f28c18";
 
 // One theme for the whole app. Colors that change with light/dark mode come
 // from the CSS variables in index.css, so components and sx props stay in sync.
-export function buildTheme(mode = "dark") {
+export function buildTheme(mode = "light") {
   const dark = mode === "dark";
   return createTheme({
     palette: {
       mode,
-      primary: { main: ORANGE, dark: "#d9780a", contrastText: "#ffffff" },
+      primary: { main: ORANGE, dark: "#e07d10", contrastText: "#1d1305" },
       error: { main: dark ? "#ef5350" : "#d32f2f" },
       background: {
         default: dark ? "#121315" : "#f5f5f3",
@@ -18,7 +18,7 @@ export function buildTheme(mode = "dark") {
       },
       text: {
         primary: dark ? "#f3f3f4" : "#17181b",
-        secondary: dark ? "rgba(243,243,244,0.7)" : "rgba(23,24,27,0.66)",
+        secondary: dark ? "rgba(243,243,244,0.7)" : "rgba(23,24,27,0.68)",
       },
       divider: dark ? "rgba(255,255,255,0.09)" : "rgba(23,24,27,0.10)",
     },
@@ -46,6 +46,8 @@ export function buildTheme(mode = "dark") {
         defaultProps: { disableElevation: true },
         styleOverrides: {
           root: { borderRadius: 8, textTransform: "none", letterSpacing: 0, fontWeight: 600, boxShadow: "none", "&:hover": { boxShadow: "none" } },
+          textPrimary: { color: "var(--sa-accent-text)" },
+          outlinedPrimary: { color: "var(--sa-accent-text)", borderColor: "rgba(242,140,24,0.55)" },
           sizeSmall: { padding: "4px 12px" },
           sizeMedium: { padding: "7px 16px" },
         },
@@ -99,4 +101,4 @@ export function buildTheme(mode = "dark") {
   });
 }
 
-export const theme = buildTheme("dark");
+export const theme = buildTheme("light");

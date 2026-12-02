@@ -7,7 +7,47 @@
   --yellow: #f3d34a;
   --sa-font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 
-  /* dark mode tokens (default — applied before JS runs) */
+  /* light mode tokens (default — applied before JS runs) */
+  --sa-nav: #ffffff;
+  --sa-card: #ffffff;
+  --sa-card-header: #fafaf9;
+  --sa-base: #f5f5f3;
+  --sa-elevated: #f1f1ef;
+  --sa-text: #17181b;
+  --sa-text-dim: rgba(23,24,27,0.72);
+  --sa-text-muted: rgba(23,24,27,0.62);
+  --sa-border: rgba(23,24,27,0.10);
+  --sa-border-dim: rgba(23,24,27,0.06);
+  --sa-input-bg: #ffffff;
+  --sa-input-border: rgba(23,24,27,0.18);
+  --sa-input-border-hover: rgba(23,24,27,0.4);
+  --sa-hover: rgba(23,24,27,0.04);
+  --sa-hover-strong: rgba(23,24,27,0.08);
+  --sa-btn-inactive: #f0f0ee;
+  --sa-btn-inactive-hover: #e6e6e3;
+  --sa-btn-inactive-text: #17181b;
+  --sa-btn-dark: #2b2d33;
+  --sa-btn-dark-hover: #1d1e22;
+  --sa-accent-soft: rgba(242,140,24,0.12);
+  --sa-accent-text: #a14b03;
+  --sa-on-accent: #1d1305;
+  --sa-danger-text: #a8201a;
+  --sa-dot: transparent;
+  --sa-gradient: none;
+  --sa-shadow: 0 1px 2px rgba(16,24,40,0.05), 0 0 0 1px rgba(23,24,27,0.07);
+
+  --sheet-bg: #ffffff;
+  --sheet-head-bg: #f7f7f6;
+  --sheet-head-text: rgba(23,24,27,0.66);
+  --sheet-text: #17181b;
+  --sheet-border: rgba(23,24,27,0.10);
+  --sheet-group-bg: #fafaf9;
+  --sheet-edit-bg: rgba(242,140,24,0.06);
+  --sheet-row-hover: rgba(23,24,27,0.025);
+  --sheet-link: #1a5fd0;
+}
+
+[data-theme="dark"] {
   --sa-nav: #16171a;
   --sa-card: #1d1e21;
   --sa-card-header: #232428;
@@ -29,6 +69,9 @@
   --sa-btn-dark: #2e3036;
   --sa-btn-dark-hover: #3a3c43;
   --sa-accent-soft: rgba(242,140,24,0.14);
+  --sa-accent-text: #f7a650;
+  --sa-on-accent: #1d1305;
+  --sa-danger-text: #ff8a80;
   --sa-dot: transparent;
   --sa-gradient: none;
   --sa-shadow: 0 1px 2px rgba(0,0,0,0.4), 0 0 0 1px rgba(255,255,255,0.05);
@@ -45,43 +88,6 @@
   --sheet-link: #7fb0ff;
 }
 
-[data-theme="light"] {
-  --sa-nav: #ffffff;
-  --sa-card: #ffffff;
-  --sa-card-header: #fafaf9;
-  --sa-base: #f5f5f3;
-  --sa-elevated: #f1f1ef;
-  --sa-text: #17181b;
-  --sa-text-dim: rgba(23,24,27,0.72);
-  --sa-text-muted: rgba(23,24,27,0.5);
-  --sa-border: rgba(23,24,27,0.10);
-  --sa-border-dim: rgba(23,24,27,0.06);
-  --sa-input-bg: #ffffff;
-  --sa-input-border: rgba(23,24,27,0.18);
-  --sa-input-border-hover: rgba(23,24,27,0.4);
-  --sa-hover: rgba(23,24,27,0.04);
-  --sa-hover-strong: rgba(23,24,27,0.08);
-  --sa-btn-inactive: #f0f0ee;
-  --sa-btn-inactive-hover: #e6e6e3;
-  --sa-btn-inactive-text: #17181b;
-  --sa-btn-dark: #2b2d33;
-  --sa-btn-dark-hover: #1d1e22;
-  --sa-accent-soft: rgba(242,140,24,0.12);
-  --sa-dot: transparent;
-  --sa-gradient: none;
-  --sa-shadow: 0 1px 2px rgba(16,24,40,0.05), 0 0 0 1px rgba(23,24,27,0.07);
-
-  --sheet-bg: #ffffff;
-  --sheet-head-bg: #f7f7f6;
-  --sheet-head-text: rgba(23,24,27,0.66);
-  --sheet-text: #17181b;
-  --sheet-border: rgba(23,24,27,0.10);
-  --sheet-group-bg: #fafaf9;
-  --sheet-edit-bg: rgba(242,140,24,0.06);
-  --sheet-row-hover: rgba(23,24,27,0.025);
-  --sheet-link: #1a5fd0;
-}
-
 *, *::before, *::after { box-sizing: border-box; }
 html, body { height: 100%; }
 body {
@@ -95,3 +101,8 @@ body {
 }
 td, th { font-variant-numeric: tabular-nums; }
 ::selection { background: rgba(242,140,24,0.28); }
+
+/* visible keyboard focus everywhere, never on mouse click */
+:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+[role="button"]:focus:not(:focus-visible), [role="link"]:focus:not(:focus-visible) { outline: none; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
