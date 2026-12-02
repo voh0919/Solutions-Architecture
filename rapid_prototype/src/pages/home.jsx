@@ -36,7 +36,7 @@ export default function Home() {
         <Box sx={{ maxWidth: 620 }}>
           <Typography
             component="h1"
-            className="sa-display"
+           
             sx={{ fontSize: { xs: 32, md: 44 }, fontWeight: 700, letterSpacing: "-0.025em", lineHeight: 1.1, color: "var(--sa-text)" }}
           >
             District dashboards
@@ -70,7 +70,7 @@ export default function Home() {
         sx={{ bgcolor: "var(--sa-card)", boxShadow: "var(--sa-shadow)", borderRadius: 2, overflow: "hidden" }}
       >
         <Box sx={{ display: "flex", alignItems: "baseline", gap: 1, px: { xs: 2.5, md: 4 }, py: 2, borderBottom: "1px solid var(--sa-border)" }}>
-          <Typography id="district-index-title" component="h2" className="sa-display" sx={{ fontSize: 18, fontWeight: 700, color: "var(--sa-text)" }}>
+          <Typography id="district-index-title" component="h2" sx={{ fontSize: 18, fontWeight: 700, color: "var(--sa-text)" }}>
             Districts
           </Typography>
           <Typography sx={{ fontSize: 14, color: "var(--sa-text-muted)", fontVariantNumeric: "tabular-nums" }}>{sortedDistricts.length}</Typography>

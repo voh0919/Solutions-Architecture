@@ -278,7 +278,7 @@ export default function DistrictsManage() {
         px: { xs: 2.5, md: 4.5 }, pt: { xs: 2.5, md: 3 }, pb: 2.5,
         display: "flex", alignItems: "center", gap: 2,
       }}>
-        <Typography component="h1" className="sa-display" sx={{
+        <Typography component="h1" sx={{
           color: "var(--sa-text)", letterSpacing: "-0.02em", fontWeight: 700,
           fontSize: { xs: 22, md: 28 }, flex: 1,
         }}>

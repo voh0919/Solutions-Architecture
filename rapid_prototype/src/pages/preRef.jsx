@@ -929,7 +929,7 @@ export default function PreRef({ districtSlug, onBack, onNavigateToPost }) {
         }}
       >
         <Box sx={{ display: "flex", alignItems: "center", gap: 1.5, flexWrap: "wrap", flex: 1 }}>
-          <Typography component="h2" className="sa-display" sx={{ color: "var(--sa-text)", letterSpacing: "-0.015em", fontWeight: 600, fontSize: { xs: 20, md: 22 } }}>
+          <Typography component="h2" sx={{ color: "var(--sa-text)", letterSpacing: "-0.015em", fontWeight: 600, fontSize: { xs: 20, md: 22 } }}>
             Pre-Ref
           </Typography>
           {editMode && (

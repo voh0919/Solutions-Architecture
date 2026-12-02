@@ -65,7 +65,7 @@ export default function ProjectHome({ districtSlug, onSelect }) {
         }}
       >
         <Box sx={{ color: "var(--sa-text)" }}>
-          <Typography component="h2" className="sa-display" sx={{ fontSize: 20, fontWeight: 700, letterSpacing: "-0.01em" }}>
+          <Typography component="h2" sx={{ fontSize: 20, fontWeight: 700, letterSpacing: "-0.01em" }}>
             District overview
           </Typography>
 

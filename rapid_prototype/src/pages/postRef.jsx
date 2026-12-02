@@ -1003,7 +1003,7 @@ export default function PostRef({ districtSlug, onBack }) {
       {/* ── Header ── */}
       <Box sx={{ display: "flex", alignItems: "center", gap: 2, mb: 2, px: { xs: 2.5, md: 4.5 } }}>
         <Box sx={{ display: "flex", alignItems: "center", gap: 1.5, flexWrap: "wrap", flex: 1 }}>
-          <Typography component="h2" className="sa-display" sx={{ color: "var(--sa-text)", letterSpacing: "-0.015em", fontWeight: 600, fontSize: { xs: 20, md: 22 } }}>
+          <Typography component="h2" sx={{ color: "var(--sa-text)", letterSpacing: "-0.015em", fontWeight: 600, fontSize: { xs: 20, md: 22 } }}>
             Post-Ref
           </Typography>
           {editMode && (

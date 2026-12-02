@@ -80,7 +80,7 @@ export default function DistrictPage() {
           <Box sx={{ px: { xs: 2.5, md: 4 }, py: { xs: 2.5, md: 3 }, display: "flex", alignItems: "center", minWidth: 0 }}>
             <Typography
               component="h1"
-              className="sa-display"
+             
               sx={{
                 color: "var(--sa-text)",
                 fontWeight: 700,
