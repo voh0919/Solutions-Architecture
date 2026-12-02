@@ -1,0 +1,18 @@
+.appShell {
+  min-height: 100vh;
+  background: var(--sa-base);
+}
+
+.appMain {
+  padding: 24px 0 60px;
+  background:
+    radial-gradient(circle at 10px 10px, var(--sa-dot) 2px, transparent 2.2px) 0 0/26px 26px,
+    var(--sa-gradient);
+}
+
+.appCanvas {
+  max-width: 1120px;
+  margin: 0 auto;
+  min-height: calc(100vh - 120px);
+  padding: 30px 22px;
+}

@@ -1,0 +1,6 @@
+{
+  "dependencies": {
+    "react-router-dom": "^7.10.1",
+    "vite": "^7.2.7"
+  }
+}

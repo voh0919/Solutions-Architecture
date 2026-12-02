@@ -1,0 +1,115 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model District {
+  id             String          @id @default(cuid())
+  slug           String          @unique
+  name           String
+  location       String          @default("")
+  studentCount   String          @default("")
+  gradeRange     String          @default("")
+  blurb          String          @default("")
+  columnFormulas Json            @default("{}")
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+  postRefRows    PostRefRow[]
+  preRefRows     PreRefRow[]
+  facilitiesDocs FacilitiesDoc[]
+}
+
+model FacilitiesDoc {
+  id         String   @id @default(cuid())
+  districtId String
+  label      String
+  filename   String
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  district   District @relation(fields: [districtId], references: [id], onDelete: Cascade)
+
+  @@index([districtId])
+}
+
+model PreRefRow {
+  id                          String   @id @default(cuid())
+  districtId                  String
+  priority                    String
+  reportTag                   String
+  project                     String
+  include                     String
+  qty                         String
+  unit                        String
+  cost                        String
+  caseworkFurniture           String   @default("")
+  technology                  String   @default("")
+  contractorOHP               String   @default("")
+  contractorGenCond           String   @default("")
+  totalConstructionCosts      String   @default("")
+  professionalServiceFees     String   @default("")
+  designContingency           String   @default("")
+  constructionManager         String   @default("")
+  testingConsultantFees       String   @default("")
+  environmentalConsultantFees String   @default("")
+  doeReviewFees               String   @default("")
+  codingLegalFees             String   @default("")
+  reimbursableExpenses        String   @default("")
+  totalSoftCosts              String   @default("")
+  constructionContingency     String   @default("")
+  totalProjectCost            String   @default("")
+  potentialDebtSvcAid         String   @default("")
+  finalCostAfterDebtServiceAid String  @default("")
+  createdAt                   DateTime @default(now())
+  updatedAt                   DateTime @updatedAt
+  district                    District @relation(fields: [districtId], references: [id], onDelete: Cascade)
+
+  @@index([districtId])
+}
+
+model PostRefRow {
+  id                           String   @id @default(cuid())
+  districtId                   String
+  category                     String
+  projectNo                    String
+  reportTag                    String   @default("")
+  school                       String
+  project                      String
+  qty                          String
+  unit                         String
+  cost                         String
+  estFE                        String
+  actualFE                     String
+  constructionStart            String   @default("")
+  constructionEnd              String   @default("")
+  notes                        String   @default("")
+  totalProjectCosts            String   @default("")
+  finalProjectCost             String   @default("")
+  finalOverUnder               String   @default("")
+  caseworkFurniture            String   @default("")
+  technology                   String   @default("")
+  contractorOHP                String   @default("")
+  contractorGenCond            String   @default("")
+  totalConstructionCosts       String   @default("")
+  professionalServiceFees      String   @default("")
+  designContingency            String   @default("")
+  constructionManager          String   @default("")
+  testingConsultantFees        String   @default("")
+  environmentalConsultantFees  String   @default("")
+  doeReviewFees                String   @default("")
+  codingLegalFees              String   @default("")
+  reimbursableExpenses         String   @default("")
+  totalSoftCosts               String   @default("")
+  constructionContingency      String   @default("")
+  totalProjectCost             String   @default("")
+  potentialDebtSvcAid          String   @default("")
+  finalCostAfterDebtServiceAid String   @default("")
+  createdAt                    DateTime @default(now())
+  updatedAt                    DateTime @updatedAt
+  district                     District @relation(fields: [districtId], references: [id], onDelete: Cascade)
+
+  @@index([districtId])
+  @@index([category])
+}
