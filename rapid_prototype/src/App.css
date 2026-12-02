@@ -4,15 +4,13 @@
 }
 
 .appMain {
-  padding: 24px 0 60px;
-  background:
-    radial-gradient(circle at 10px 10px, var(--sa-dot) 2px, transparent 2.2px) 0 0/26px 26px,
-    var(--sa-gradient);
+  padding: 8px 0 64px;
+  background: var(--sa-base);
 }
 
 .appCanvas {
-  max-width: 1120px;
+  max-width: 1200px;
   margin: 0 auto;
   min-height: calc(100vh - 120px);
-  padding: 30px 22px;
+  padding: 28px 24px;
 }

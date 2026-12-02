@@ -1,28 +1,12 @@
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
 import { ThemeProvider } from "@mui/material/styles";
 import CssBaseline from "@mui/material/CssBaseline";
-import { createTheme } from "@mui/material/styles";
+import { buildTheme } from "../theme";
 
 const ColorModeContext = createContext({ mode: "dark", toggleColorMode: () => {} });
 
 export function useColorMode() {
   return useContext(ColorModeContext);
-}
-
-function buildTheme(mode) {
-  return createTheme({
-    palette: {
-      mode,
-      primary: { main: "#f28c18" },
-      background: {
-        default: mode === "dark" ? "#1f1f1f" : "#f0f0f0",
-        paper: mode === "dark" ? "#2b2b2b" : "#ffffff",
-      },
-    },
-    typography: {
-      fontFamily: "system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial",
-    },
-  });
 }
 
 export function ColorModeProvider({ children }) {

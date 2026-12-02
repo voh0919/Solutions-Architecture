@@ -64,23 +64,22 @@ function SortableTab({ route, isActive, navigate }) {
       sx={{
         cursor: "grab",
         userSelect: "none",
-        color: isActive ? "var(--sa-text)" : "#fff",
-        fontWeight: 800,
-        letterSpacing: 2,
-        fontSize: 12,
-        minWidth: 170,
-        borderRadius: "10px 10px 0 0",
-        px: 2.2,
-        py: 1.6,
-        backgroundColor: isActive ? "var(--sa-card)" : "rgba(0,0,0,0.15)",
-        border: "2px solid rgba(0,0,0,0.08)",
+        color: isActive ? "var(--sa-text)" : "var(--sa-text-dim)",
+        fontWeight: isActive ? 600 : 500,
+        fontSize: 14,
+        whiteSpace: "nowrap",
+        borderRadius: "8px",
+        px: 1.5,
+        height: 34,
+        backgroundColor: isActive ? "var(--sa-hover-strong)" : "transparent",
+        boxShadow: isActive ? "inset 0 -2px 0 var(--orange)" : "none",
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
         transition: "background-color 150ms ease, color 150ms ease",
         "&:hover": {
-          backgroundColor: isActive ? "var(--sa-card)" : "rgba(0,0,0,0.25)",
-          color: isActive ? "var(--sa-text)" : "#fff",
+          backgroundColor: isActive ? "var(--sa-hover-strong)" : "var(--sa-hover)",
+          color: "var(--sa-text)",
         },
         "&:active": { cursor: "grabbing" },
       }}
@@ -142,22 +141,41 @@ export default function Nav() {
 
   return (
     <>
-      <AppBar position="static" elevation={0} sx={{ bgcolor: "primary.main" }}>
-        <Toolbar sx={{ gap: 3, py: 1 }}>
+      <AppBar
+        position="sticky"
+        elevation={0}
+        sx={{
+          bgcolor: "var(--sa-nav)",
+          color: "var(--sa-text)",
+          borderBottom: "1px solid var(--sa-border)",
+          boxShadow: "inset 0 2px 0 var(--orange)",
+        }}
+      >
+        <Toolbar sx={{ gap: 2.5, minHeight: { xs: 60, sm: 64 } }}>
 
           <Box onClick={() => navigate("/home")} sx={{ cursor: "pointer", display: "flex", alignItems: "center" }}>
             <Box
               component="img"
               src={logo}
               alt="Solutions Architecture logo"
-              sx={{ height: 34, width: "auto", objectFit: "contain", userSelect: "none" }}
+              sx={{
+                height: 30,
+                width: "auto",
+                objectFit: "contain",
+                userSelect: "none",
+                // the logo's wordmark is dark grey; render it light on the dark bar
+                filter: mode === "dark" ? "brightness(0) invert(1)" : "none",
+                opacity: mode === "dark" ? 0.92 : 1,
+              }}
             />
           </Box>
 
-          <Box sx={{ display: "flex", alignItems: "flex-end", flex: 1, minWidth: 0, overflow: "hidden" }}>
+          <Box sx={{ width: "1px", height: 24, bgcolor: "var(--sa-border)", flexShrink: 0 }} />
+
+          <Box sx={{ display: "flex", alignItems: "center", flex: 1, minWidth: 0, overflow: "hidden" }}>
             <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
               <SortableContext items={routes.map((r) => r.path)} strategy={horizontalListSortingStrategy}>
-                <Box sx={{ display: "flex", alignItems: "flex-end", gap: 1.75, overflow: "hidden" }}>
+                <Box sx={{ display: "flex", alignItems: "center", gap: 0.5, overflow: "hidden" }}>
                   {routes.map((r) => (
                     <SortableTab key={r.path} route={r} isActive={value === r.path} navigate={navigate} />
                   ))}
@@ -169,17 +187,17 @@ export default function Nav() {
               <IconButton
                 onClick={() => navigate("/districts")}
                 sx={{
-                  ml: 1.5,
-                  mb: 0.5,
-                  width: 42,
-                  height: 42,
-                  borderRadius: 2,
-                  bgcolor: pathname === "/districts" ? "var(--sa-card)" : "rgba(0,0,0,0.2)",
-                  color: "#fff",
-                  "&:hover": { bgcolor: "rgba(0,0,0,0.28)" },
+                  ml: 1,
+                  width: 34,
+                  height: 34,
+                  borderRadius: "8px",
+                  border: "1px solid var(--sa-border)",
+                  bgcolor: pathname === "/districts" ? "var(--sa-hover-strong)" : "transparent",
+                  color: pathname === "/districts" ? "var(--sa-text)" : "var(--sa-text-dim)",
+                  "&:hover": { bgcolor: "var(--sa-hover)", color: "var(--sa-text)" },
                 }}
               >
-                <MenuIcon />
+                <MenuIcon sx={{ fontSize: 20 }} />
               </IconButton>
             </Tooltip>
           </Box>
@@ -193,20 +211,31 @@ export default function Nav() {
                   display: "flex",
                   alignItems: "center",
                   gap: 1,
-                  px: 2,
-                  py: 1,
-                  borderRadius: "10px 10px 0 0",
-                  bgcolor: profileOpen ? "var(--sa-card)" : "rgba(0,0,0,0.15)",
-                  border: "2px solid rgba(0,0,0,0.08)",
-                  color: profileOpen ? "var(--sa-text)" : "#fff",
-                  fontWeight: 800,
-                  letterSpacing: 1.5,
-                  transition: "all 150ms ease",
-                  "&:hover": { bgcolor: "var(--sa-card)", color: "var(--sa-text)" },
+                  pl: 0.5,
+                  pr: 1,
+                  height: 38,
+                  borderRadius: 999,
+                  bgcolor: profileOpen ? "var(--sa-hover-strong)" : "transparent",
+                  border: "1px solid var(--sa-border)",
+                  color: "var(--sa-text)",
+                  transition: "background-color 150ms ease",
+                  "&:hover": { bgcolor: "var(--sa-hover)" },
                 }}
               >
-                <AccountCircleIcon sx={{ fontSize: 20 }} />
-                <Typography sx={{ fontSize: 12 }}>{user?.name}</Typography>
+                <Box
+                  sx={{
+                    width: 28,
+                    height: 28,
+                    borderRadius: "50%",
+                    bgcolor: "var(--sa-accent-soft)",
+                    color: "var(--orange)",
+                    display: "grid",
+                    placeItems: "center",
+                  }}
+                >
+                  <AccountCircleIcon sx={{ fontSize: 20 }} />
+                </Box>
+                <Typography sx={{ fontSize: 14, fontWeight: 500, display: { xs: "none", sm: "block" } }}>{user?.name}</Typography>
                 <KeyboardArrowDownIcon
                   sx={{
                     fontSize: 18,
@@ -226,9 +255,8 @@ export default function Nav() {
                   sx: {
                     mt: 1,
                     minWidth: 220,
-                    borderRadius: 2,
-                    border: "2px solid rgba(242,140,24,0.55)",
                     overflow: "hidden",
+                    py: 0.5,
                   },
                 }}
               >
@@ -241,9 +269,8 @@ export default function Nav() {
                     gap: 1,
                     px: 2,
                     py: 1,
-                    fontWeight: 700,
-                    letterSpacing: 0.5,
-                    fontSize: 13,
+                    fontWeight: 500,
+                    fontSize: 14,
                     color: "var(--sa-text)",
                     "&:hover": { bgcolor: "var(--sa-hover)" },
                   }}
@@ -266,9 +293,8 @@ export default function Nav() {
                 <MenuItem
                   onClick={handleLogout}
                   sx={{
-                    fontWeight: 700,
-                    letterSpacing: 0.5,
-                    fontSize: 13,
+                    fontWeight: 500,
+                    fontSize: 14,
                     color: "var(--sa-text)",
                     "&:hover": { bgcolor: "var(--sa-hover)" },
                   }}

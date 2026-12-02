@@ -18,89 +18,69 @@ export default function Home() {
   ];
 
   return (
-    <Box
-      sx={{
-        bgcolor: "var(--sa-card)",
-        borderRadius: 2,
-        px: { xs: 4, md: 10 },
-        pt: { xs: 10, md: 16 },
-        pb: { xs: 6, md: 10 },
-      }}
-    >
-      {/* Hero */}
-      <Box sx={{ textAlign: "center", mb: { xs: 10, md: 14 } }}>
-        <Typography
+    <Box sx={{ display: "flex", flexDirection: "column", gap: 3 }}>
+      {/* Header */}
+      <Box
+        sx={{
+          bgcolor: "var(--sa-card)",
+          borderRadius: 3,
+          boxShadow: "var(--sa-shadow)",
+          px: { xs: 3, md: 5 },
+          py: { xs: 4, md: 5 },
+          display: "flex",
+          flexDirection: { xs: "column", md: "row" },
+          alignItems: { xs: "flex-start", md: "flex-end" },
+          justifyContent: "space-between",
+          gap: 3,
+          position: "relative",
+          overflow: "hidden",
+        }}
+      >
+        <Box sx={{ position: "absolute", inset: "0 0 auto 0", height: 3, bgcolor: "var(--orange)" }} />
+        <Box sx={{ maxWidth: 620 }}>
+          <Typography sx={{ fontSize: 12, fontWeight: 600, letterSpacing: "0.08em", textTransform: "uppercase", color: "var(--orange)" }}>
+            Solutions Architecture
+          </Typography>
+          <Typography
+            component="h1"
+            sx={{ mt: 1, fontSize: { xs: 30, md: 40 }, fontWeight: 700, letterSpacing: "-0.025em", lineHeight: 1.1, color: "var(--sa-text)" }}
+          >
+            District dashboards
+          </Typography>
+          <Typography sx={{ mt: 1.5, color: "var(--sa-text-dim)", fontSize: 16, lineHeight: 1.6 }}>
+            Centralized district dashboards for facilities audits,
+            pre-referendum planning, and post-referendum reporting.
+          </Typography>
+        </Box>
+        <Button
+          onClick={() => navigate("/districts")}
+          variant="outlined"
+          startIcon={<SettingsOutlinedIcon />}
           sx={{
-            fontFamily: 'Georgia, "Times New Roman", serif',
-            fontSize: { xs: 52, md: 90 },
-            letterSpacing: 6,
+            flexShrink: 0,
+            borderColor: "var(--sa-input-border)",
             color: "var(--sa-text)",
-            lineHeight: 1,
+            fontSize: 14,
+            px: 2,
+            py: 1,
+            "&:hover": { borderColor: "var(--orange)", bgcolor: "var(--sa-accent-soft)" },
           }}
         >
-          SOLUTIONS
-        </Typography>
-        <Typography
-          sx={{
-            mt: 1,
-            fontSize: { xs: 18, md: 22 },
-            letterSpacing: 7,
-            color: "var(--sa-text)",
-            opacity: 0.7,
-          }}
-        >
-          ARCHITECTURE
-        </Typography>
-        <Box sx={{ width: 200, height: 2, bgcolor: "#f28c18", mx: "auto", mt: 3, borderRadius: 1 }} />
-        <Typography
-          sx={{
-            mt: 4,
-            color: "var(--sa-text-dim)",
-            fontSize: 17,
-            maxWidth: 540,
-            mx: "auto",
-            lineHeight: 1.9,
-            letterSpacing: 0.2,
-          }}
-        >
-          Centralized district dashboards for facilities audits,
-          pre-referendum planning, and post-referendum reporting.
-        </Typography>
+          Manage Districts
+        </Button>
       </Box>
 
       {/* Districts */}
       <Box>
-        <Box sx={{ display: "flex", justifyContent: "center", mb: 3 }}>
-          <Button
-            onClick={() => navigate("/districts")}
-            variant="outlined"
-            endIcon={<SettingsOutlinedIcon />}
-            sx={{
-              borderColor: "rgba(242,140,24,0.4)",
-              color: "#f28c18",
-              textTransform: "none",
-              fontSize: 15,
-              fontWeight: 600,
-              letterSpacing: 0.5,
-              px: 4,
-              py: 1.25,
-              borderRadius: 2,
-              "&:hover": { borderColor: "#f28c18", bgcolor: "rgba(242,140,24,0.05)" },
-            }}
-          >
-            Manage Districts
-          </Button>
+        <Box sx={{ display: "flex", alignItems: "baseline", gap: 1, mb: 1.5, px: 0.5 }}>
+          <Typography sx={{ fontSize: 13, fontWeight: 600, color: "var(--sa-text)" }}>Districts</Typography>
+          <Typography sx={{ fontSize: 13, color: "var(--sa-text-muted)" }}>{sortedDistricts.length}</Typography>
         </Box>
-        <Typography
-          sx={{ fontSize: 11, fontWeight: 700, letterSpacing: 3.5, color: "var(--sa-text-muted)", textTransform: "uppercase", mb: 4, textAlign: "center" }}
-        >
-          Districts
-        </Typography>
         {sortedDistricts.length > 0 && (
           <Box
             sx={{
               display: "grid",
-              gridTemplateColumns: { xs: "1fr", sm: "repeat(2, 1fr)", md: `repeat(${Math.min(sortedDistricts.length, 3)}, 1fr)` },
+              gridTemplateColumns: { xs: "1fr", sm: "repeat(2, 1fr)", md: "repeat(3, 1fr)" },
               gap: 2,
             }}
           >
@@ -110,33 +90,55 @@ export default function Home() {
                 onClick={() => navigate(`/${d.slug}`)}
                 sx={{
                   cursor: "pointer",
-                  borderLeft: "3px solid #f28c18",
-                  pl: 2.5,
-                  pr: 2,
-                  py: 2.25,
+                  minWidth: 0,
+                  bgcolor: "var(--sa-card)",
+                  boxShadow: "var(--sa-shadow)",
+                  borderRadius: 2.5,
+                  p: 2.5,
                   display: "flex",
-                  alignItems: "center",
-                  justifyContent: "space-between",
+                  alignItems: "flex-start",
                   gap: 2,
-                  borderRadius: "0 8px 8px 0",
-                  transition: "background-color 150ms ease",
-                  "&:hover": { bgcolor: "rgba(242,140,24,0.05)" },
+                  transition: "box-shadow 150ms ease, transform 150ms ease",
+                  "&:hover": {
+                    boxShadow: "0 0 0 1px var(--orange), 0 8px 24px rgba(0,0,0,0.12)",
+                    transform: "translateY(-1px)",
+                    "& .goArrow": { color: "var(--orange)", transform: "translateX(2px)" },
+                  },
                 }}
               >
-                <Box>
-                  <Typography sx={{ fontWeight: 700, fontSize: 17, color: "var(--sa-text)", letterSpacing: 0.2 }}>
+                <Box
+                  sx={{
+                    width: 40,
+                    height: 40,
+                    borderRadius: 2,
+                    flexShrink: 0,
+                    display: "grid",
+                    placeItems: "center",
+                    bgcolor: "var(--sa-accent-soft)",
+                    color: "var(--orange)",
+                    fontWeight: 700,
+                    fontSize: 16,
+                  }}
+                >
+                  {d.name?.trim()?.[0]?.toUpperCase()}
+                </Box>
+                <Box sx={{ minWidth: 0, flex: 1 }}>
+                  <Typography sx={{ fontWeight: 600, fontSize: 16, color: "var(--sa-text)", lineHeight: 1.3 }}>
                     {d.name}
                   </Typography>
                   {d.location && (
-                    <Box sx={{ display: "flex", alignItems: "center", gap: 0.5, mt: 0.5 }}>
-                      <LocationOnOutlinedIcon sx={{ fontSize: 13, color: "var(--sa-text-muted)" }} />
-                      <Typography sx={{ fontSize: 13, color: "var(--sa-text-muted)", letterSpacing: 0.2 }}>
+                    <Box sx={{ display: "flex", alignItems: "center", gap: 0.5, mt: 0.75 }}>
+                      <LocationOnOutlinedIcon sx={{ fontSize: 14, color: "var(--sa-text-muted)" }} />
+                      <Typography sx={{ fontSize: 13, color: "var(--sa-text-muted)" }} noWrap>
                         {d.location}
                       </Typography>
                     </Box>
                   )}
                 </Box>
-                <ArrowForwardIcon sx={{ fontSize: 16, color: "#f28c18", flexShrink: 0, opacity: 0.7 }} />
+                <ArrowForwardIcon
+                  className="goArrow"
+                  sx={{ fontSize: 18, color: "var(--sa-text-muted)", flexShrink: 0, mt: 1.25, transition: "all 150ms ease" }}
+                />
               </Box>
             ))}
           </Box>

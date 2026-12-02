@@ -5,6 +5,10 @@ import { useNavigate, useParams } from "react-router-dom";
 
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
+import SendIcon from "@mui/icons-material/Send";
+import AddIcon from "@mui/icons-material/Add";
+import DescriptionOutlinedIcon from "@mui/icons-material/DescriptionOutlined";
+import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import CircularProgress from "@mui/material/CircularProgress";
 import Checkbox from "@mui/material/Checkbox";
 import Dialog from "@mui/material/Dialog";
@@ -12,8 +16,6 @@ import DialogActions from "@mui/material/DialogActions";
 import DialogContent from "@mui/material/DialogContent";
 import DialogContentText from "@mui/material/DialogContentText";
 import DialogTitle from "@mui/material/DialogTitle";
-import Divider from "@mui/material/Divider";
-import Paper from "@mui/material/Paper";
 import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
 
@@ -198,116 +200,123 @@ export default function FacilitiesAudit({ districtSlug, onBack, onNavigateToPre 
   };
 
   return (
-    <Box sx={{ bgcolor: "var(--sa-card)", borderRadius: 2, pt: { xs: 2.5, md: 4.5 }, pb: { xs: 2.5, md: 4.5 }, px: { xs: 2, md: 4 } }}>
-      <Typography
+    <Box sx={{ bgcolor: "var(--sa-card)", borderRadius: 3, boxShadow: "var(--sa-shadow)", overflow: "hidden" }}>
+      {/* Header */}
+      <Box
         sx={{
-          color: "var(--sa-text)",
-          textAlign: "center",
-          letterSpacing: 8,
-          fontWeight: 500,
-          fontSize: { xs: 28, md: 40 },
-          mb: 2,
+          display: "flex",
+          alignItems: { xs: "flex-start", sm: "center" },
+          flexDirection: { xs: "column", sm: "row" },
+          justifyContent: "space-between",
+          gap: 2,
+          px: { xs: 2.5, md: 4.5 },
+          pt: { xs: 2.5, md: 3 },
+          pb: 2.5,
         }}
       >
-        Facilities Audit
-      </Typography>
-
-      <Paper sx={{ borderRadius: 1, overflow: "hidden", bgcolor: "#f6f6f6" }}>
-        <Box
-          sx={{
-            bgcolor: "#dedede",
-            px: 2,
-            py: 1.25,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-          }}
-        >
-          
-
-          <Box sx={{ display: "flex", gap: 1 }}>
-            <Button
-              size="small"
-              variant="contained"
-              onClick={openImportDialog}
-              disabled={importing}
-              sx={{
-                bgcolor: "#2b2b2b",
-                color: "#fff",
-                fontSize: 11,
-                letterSpacing: 1.5,
-                fontWeight: 700,
-                px: 2,
-                "&:hover": { bgcolor: "#444" },
-              }}
-            >
-              {importing ? "Reading…" : "IMPORT TO PRE-REF"}
-            </Button>
-
-            <Button
-              size="small"
-              variant="contained"
-              onClick={() => setUploadOpen(true)}
-              sx={{
-                bgcolor: "#2b2b2b",
-                color: "#fff",
-                fontSize: 11,
-                letterSpacing: 1.5,
-                fontWeight: 700,
-                px: 2,
-                "&:hover": { bgcolor: "#444" },
-              }}
-            >
-              + ADD DOCUMENT
-            </Button>
-          </Box>
+        <Box>
+          <Typography component="h2" sx={{ color: "var(--sa-text)", letterSpacing: "-0.015em", fontWeight: 600, fontSize: { xs: 20, md: 22 } }}>
+            Facilities Audit
+          </Typography>
+          <Typography sx={{ mt: 0.5, color: "var(--sa-text-muted)", fontSize: 13 }}>
+            {allDocs.length} {allDocs.length === 1 ? "document" : "documents"}
+          </Typography>
         </Box>
 
-        <Divider />
+        <Box sx={{ display: "flex", gap: 1 }}>
+          <Button
+            variant="contained"
+            startIcon={<SendIcon />}
+            onClick={openImportDialog}
+            disabled={importing}
+            sx={{
+              bgcolor: "var(--sa-btn-dark)",
+              color: "#fff",
+              "&:hover": { bgcolor: "var(--sa-btn-dark-hover)" },
+            }}
+          >
+            {importing ? "Reading…" : "Import to Pre-Ref"}
+          </Button>
 
-        <Box sx={{ bgcolor: "#fff" }}>
-          {allDocs.length === 0 && (
-            <Typography sx={{ color: "text.secondary", fontSize: 14, textAlign: "center", py: 4 }}>
-              No documents added yet.
-            </Typography>
-          )}
-          {allDocs.map((doc, idx) => (
+          <Button
+            variant="contained"
+            startIcon={<AddIcon />}
+            onClick={() => setUploadOpen(true)}
+            sx={{ bgcolor: "#f28c18", color: "#fff", "&:hover": { bgcolor: "#e07d10" } }}
+          >
+            Add document
+          </Button>
+        </Box>
+      </Box>
+
+      <Box sx={{ borderTop: "1px solid var(--sa-border)" }}>
+        {allDocs.length === 0 && (
+          <Box sx={{ textAlign: "center", py: 6, color: "var(--sa-text-muted)" }}>
+            <DescriptionOutlinedIcon sx={{ fontSize: 32, opacity: 0.6 }} />
+            <Typography sx={{ mt: 1, fontSize: 14 }}>No documents added yet.</Typography>
+          </Box>
+        )}
+        {allDocs.map((doc) => {
+          const open = previewDoc?.id === doc.id;
+          return (
             <Box key={doc.id}>
               <Box
                 sx={{
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "space-between",
-                  px: 2.5,
-                  py: 1.5,
-                  bgcolor: previewDoc?.id === doc.id ? "#e8e8e8" : idx % 2 === 0 ? "#fafafa" : "#fff",
-                  borderBottom: "1px solid rgba(0,0,0,0.07)",
+                  gap: 2,
+                  px: { xs: 2.5, md: 4.5 },
+                  py: 1.75,
+                  bgcolor: open ? "var(--sa-hover)" : "transparent",
+                  borderBottom: "1px solid var(--sa-border-dim)",
                   cursor: "pointer",
-                  "&:hover": { bgcolor: "#efefef" },
+                  transition: "background-color 150ms ease",
+                  "&:hover": { bgcolor: "var(--sa-hover)" },
                 }}
-                onClick={() => setPreviewDoc(previewDoc?.id === doc.id ? null : doc)}
+                onClick={() => setPreviewDoc(open ? null : doc)}
               >
-                <Typography sx={{ fontWeight: 600, fontSize: 14, color: "#222", letterSpacing: 0.5 }}>
-                  {doc.label}
-                </Typography>
-                <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
-                  <Typography sx={{ fontSize: 11, color: "#888" }}>
-                    {previewDoc?.id === doc.id ? "▲" : "▼"}
+                <Box sx={{ display: "flex", alignItems: "center", gap: 1.5, minWidth: 0 }}>
+                  <Box
+                    sx={{
+                      width: 34,
+                      height: 34,
+                      borderRadius: 2,
+                      flexShrink: 0,
+                      display: "grid",
+                      placeItems: "center",
+                      bgcolor: "var(--sa-accent-soft)",
+                      color: "#f28c18",
+                    }}
+                  >
+                    <DescriptionOutlinedIcon sx={{ fontSize: 18 }} />
+                  </Box>
+                  <Typography sx={{ fontWeight: 500, fontSize: 15, color: "var(--sa-text)" }} noWrap>
+                    {doc.label}
                   </Typography>
+                </Box>
+                <Box sx={{ display: "flex", alignItems: "center", gap: 0.5, flexShrink: 0 }}>
                   {doc.dynamic && (
                     <Button
                       size="small"
                       color="error"
                       onClick={(e) => { e.stopPropagation(); handleDelete(doc.id); }}
-                      sx={{ fontSize: 11, minWidth: 0, px: 1.5 }}
+                      sx={{ fontSize: 13, minWidth: 0, px: 1.25 }}
                     >
                       Remove
                     </Button>
                   )}
+                  <ExpandMoreIcon
+                    sx={{
+                      color: "var(--sa-text-muted)",
+                      transition: "transform 200ms ease",
+                      transform: open ? "rotate(180deg)" : "none",
+                    }}
+                  />
                 </Box>
               </Box>
-              {previewDoc?.id === doc.id && (
-                <Box sx={{ bgcolor: "#f0f0f0", pt: 3, pb: 3, px: 1.5, borderBottom: "1px solid rgba(0,0,0,0.07)" }}>
+              {open && (
+                <Box sx={{ bgcolor: "var(--sa-base)", p: { xs: 1.5, md: 2.5 }, borderBottom: "1px solid var(--sa-border-dim)" }}>
                   <Box
                     component="iframe"
                     src={doc.url}
@@ -316,16 +325,17 @@ export default function FacilitiesAudit({ districtSlug, onBack, onNavigateToPre 
                       display: "block",
                       width: "100%",
                       height: { xs: "55vh", md: "72vh" },
-                      border: "none",
-                      borderRadius: 1,
+                      border: "1px solid var(--sa-border)",
+                      borderRadius: 2,
+                      bgcolor: "#fff",
                     }}
                   />
                 </Box>
               )}
             </Box>
-          ))}
-        </Box>
-      </Paper>
+          );
+        })}
+      </Box>
 
       {/* PDF selection + disclaimer dialog */}
       <Dialog
@@ -335,8 +345,8 @@ export default function FacilitiesAudit({ districtSlug, onBack, onNavigateToPre 
         fullWidth
         slotProps={{ paper: { sx: { borderRadius: 3, p: 1 } } }}
       >
-        <DialogTitle sx={{ fontWeight: 700, letterSpacing: 2, fontSize: 15 }}>
-          IMPORT TO PRE-REFERENDUM
+        <DialogTitle>
+          Import to Pre-Referendum
         </DialogTitle>
         <DialogContent sx={{ display: "flex", flexDirection: "column", gap: 1.5 }}>
           <DialogContentText sx={{ fontSize: 14 }}>
@@ -364,7 +374,7 @@ export default function FacilitiesAudit({ districtSlug, onBack, onNavigateToPre 
             </Button>
           </Box>
 
-          <Box sx={{ border: "1px solid rgba(0,0,0,0.12)", borderRadius: 1, overflow: "hidden" }}>
+          <Box sx={{ border: "1px solid var(--sa-border)", borderRadius: 1, overflow: "hidden" }}>
             {allDocsForImport.map((doc, idx) => (
               <Box
                 key={doc.id}
@@ -374,8 +384,8 @@ export default function FacilitiesAudit({ districtSlug, onBack, onNavigateToPre 
                   gap: 1,
                   px: 1.5,
                   py: 0.75,
-                  bgcolor: idx % 2 === 0 ? "#fafafa" : "#fff",
-                  borderBottom: idx < allDocsForImport.length - 1 ? "1px solid rgba(0,0,0,0.07)" : "none",
+                  bgcolor: "transparent",
+                  borderBottom: idx < allDocsForImport.length - 1 ? "1px solid var(--sa-border-dim)" : "none",
                   opacity: importing ? 0.6 : 1,
                 }}
               >
@@ -388,7 +398,7 @@ export default function FacilitiesAudit({ districtSlug, onBack, onNavigateToPre 
                   size="small"
                   sx={{ p: 0.5 }}
                 />
-                <Typography sx={{ fontSize: 13, flex: 1, color: "#222" }}>{doc.label}</Typography>
+                <Typography sx={{ fontSize: 13, flex: 1, color: "var(--sa-text)" }}>{doc.label}</Typography>
                 {importing &&
                   importProgress &&
                   allDocsForImport
@@ -428,11 +438,11 @@ export default function FacilitiesAudit({ districtSlug, onBack, onNavigateToPre 
             onClick={handleContinueImport}
             disabled={importing || Object.values(selectedForImport).every((v) => !v)}
             sx={{
-              bgcolor: "#2b2b2b",
+              bgcolor: "var(--sa-btn-dark)",
               color: "#fff",
               fontWeight: 700,
-              letterSpacing: 1.5,
-              "&:hover": { bgcolor: "#444" },
+              letterSpacing: 0.3,
+              "&:hover": { bgcolor: "var(--sa-btn-dark-hover)" },
             }}
           >
             {importing
@@ -450,8 +460,8 @@ export default function FacilitiesAudit({ districtSlug, onBack, onNavigateToPre 
         fullWidth
         slotProps={{ paper: { sx: { borderRadius: 3, p: 1 } } }}
       >
-        <DialogTitle sx={{ fontWeight: 700, letterSpacing: 2, fontSize: 15 }}>
-          REVIEW EXTRACTED ROWS
+        <DialogTitle>
+          Review extracted rows
         </DialogTitle>
         <DialogContent>
           <DialogContentText sx={{ fontSize: 13, mb: 2 }}>
@@ -477,8 +487,8 @@ export default function FacilitiesAudit({ districtSlug, onBack, onNavigateToPre 
             </Button>
           </Box>
 
-          <Box sx={{ maxHeight: 400, overflowY: "auto", border: "1px solid rgba(0,0,0,0.12)", borderRadius: 1 }}>
-            {importedRows.map((row, idx) => (
+          <Box sx={{ maxHeight: 400, overflowY: "auto", border: "1px solid var(--sa-border)", borderRadius: 1 }}>
+            {importedRows.map((row) => (
               <Box
                 key={row._key}
                 sx={{
@@ -487,8 +497,8 @@ export default function FacilitiesAudit({ districtSlug, onBack, onNavigateToPre 
                   gap: 1,
                   px: 1.5,
                   py: 1,
-                  bgcolor: idx % 2 === 0 ? "#fafafa" : "#fff",
-                  borderBottom: "1px solid rgba(0,0,0,0.07)",
+                  bgcolor: "transparent",
+                  borderBottom: "1px solid var(--sa-border-dim)",
                 }}
               >
                 <Checkbox
@@ -502,12 +512,12 @@ export default function FacilitiesAudit({ districtSlug, onBack, onNavigateToPre 
                 <Box sx={{ flex: 1, minWidth: 0 }}>
                   <Box sx={{ display: "flex", gap: 1.5, flexWrap: "wrap", mb: 0.25 }}>
                     {row.priority && (
-                      <Typography sx={{ fontSize: 11, fontWeight: 800, letterSpacing: 1, color: "#555" }}>
+                      <Typography sx={{ fontSize: 11, fontWeight: 700, letterSpacing: 0.2, color: "var(--sa-text-dim)" }}>
                         #{row.priority}
                       </Typography>
                     )}
                     {row.reportTag && (
-                      <Typography sx={{ fontSize: 11, letterSpacing: 1, color: "#888" }}>
+                      <Typography sx={{ fontSize: 11, letterSpacing: 0.2, color: "var(--sa-text-muted)" }}>
                         {row.reportTag}
                       </Typography>
                     )}
@@ -517,7 +527,7 @@ export default function FacilitiesAudit({ districtSlug, onBack, onNavigateToPre 
                       </Typography>
                     )}
                   </Box>
-                  <Typography sx={{ fontSize: 13, lineHeight: 1.4, color: "#222" }}>
+                  <Typography sx={{ fontSize: 13, lineHeight: 1.4, color: "var(--sa-text)" }}>
                     {row.project}
                   </Typography>
                 </Box>
@@ -536,11 +546,11 @@ export default function FacilitiesAudit({ districtSlug, onBack, onNavigateToPre 
             variant="contained"
             onClick={confirmImport}
             sx={{
-              bgcolor: "#2b2b2b",
+              bgcolor: "var(--sa-btn-dark)",
               color: "#fff",
               fontWeight: 700,
-              letterSpacing: 1.5,
-              "&:hover": { bgcolor: "#444" },
+              letterSpacing: 0.3,
+              "&:hover": { bgcolor: "var(--sa-btn-dark-hover)" },
             }}
           >
             Add {Object.values(selectedImported).filter(Boolean).length} Rows to Pre-Ref
@@ -549,8 +559,8 @@ export default function FacilitiesAudit({ districtSlug, onBack, onNavigateToPre 
       </Dialog>
 
       <Dialog open={uploadOpen} onClose={() => setUploadOpen(false)} maxWidth="sm" fullWidth>
-        <DialogTitle sx={{ fontWeight: 700, letterSpacing: 2, fontSize: 15 }}>
-          ADD DOCUMENT
+        <DialogTitle>
+          Add document
         </DialogTitle>
         <DialogContent sx={{ display: "flex", flexDirection: "column", gap: 2, pt: 1 }}>
           <TextField
@@ -579,7 +589,7 @@ export default function FacilitiesAudit({ districtSlug, onBack, onNavigateToPre 
             variant="contained"
             onClick={handleUpload}
             disabled={!uploadLink.trim() || !uploadLabel.trim() || uploading}
-            sx={{ bgcolor: "#2b2b2b", "&:hover": { bgcolor: "#444" } }}
+            sx={{ bgcolor: "var(--sa-btn-dark)", "&:hover": { bgcolor: "var(--sa-btn-dark-hover)" } }}
           >
             {uploading ? <CircularProgress size={18} sx={{ color: "#fff" }} /> : "Add"}
           </Button>

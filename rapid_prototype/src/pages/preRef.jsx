@@ -41,6 +41,7 @@ import DeleteIcon from "@mui/icons-material/Delete";
 import SendIcon from "@mui/icons-material/Send";
 import DownloadIcon from "@mui/icons-material/Download";
 import FullscreenIcon from "@mui/icons-material/Fullscreen";
+import { useDistricts } from "../hooks/useDistricts";
 
 
 const DISTRICTS = {
@@ -156,7 +157,7 @@ const EditableText = memo(
             textAlign: align,
             lineHeight: 1.25,
             p: 0.5,
-            color: "#000",
+            color: "var(--sheet-text)",
           },
         }}
       />
@@ -277,7 +278,7 @@ const FormulaCell = memo(({ computedValue, label }) => (
         userSelect: "none",
       }}
     >
-      <Box component="span" sx={{ fontSize: 9, color: "#1a73e8", fontWeight: 800, lineHeight: 1, fontFamily: "monospace" }}>fx</Box>
+      <Box component="span" sx={{ fontSize: 9, color: "var(--sheet-link)", fontWeight: 700, lineHeight: 1, fontFamily: "monospace" }}>fx</Box>
       <Box component="span">{computedValue}</Box>
     </Box>
   </Tooltip>
@@ -293,7 +294,8 @@ export default function PreRef({ districtSlug, onBack, onNavigateToPost }) {
   const navigate = useNavigate();
   const params = useParams();
   const district = districtSlug ?? params.district;
-  const districtName = DISTRICTS[district] ?? "DISTRICT";
+  const { districts: allDistricts } = useDistricts();
+  const districtName = allDistricts.find((d) => d.slug === district)?.name ?? DISTRICTS[district] ?? "DISTRICT";
 
   // inline edit mode
   const [editMode, setEditMode] = useState(false);
@@ -632,9 +634,9 @@ export default function PreRef({ districtSlug, onBack, onNavigateToPost }) {
     }
   };
 
-  const btnPrimary = { bgcolor: "#f28c18", color: "#fff", fontWeight: 700, textTransform: "none", letterSpacing: 0.5, boxShadow: "none", borderRadius: 1.5, "&:hover": { bgcolor: "#e07d10", boxShadow: "none" } };
-  const btnDark    = { bgcolor: "#4a4a4a", color: "#fff", fontWeight: 600, textTransform: "none", letterSpacing: 0.5, boxShadow: "none", borderRadius: 1.5, "&:hover": { bgcolor: "#333",    boxShadow: "none" } };
-  const btnSubtle  = { bgcolor: "var(--sa-btn-inactive)", color: "#111", fontWeight: 600, textTransform: "none", letterSpacing: 0.5, boxShadow: "none", borderRadius: 1.5, "&:hover": { bgcolor: "var(--sa-btn-inactive-hover)", boxShadow: "none" } };
+  const btnPrimary = { bgcolor: "#f28c18", color: "#fff", fontWeight: 700, textTransform: "none", letterSpacing: 0, boxShadow: "none", borderRadius: 1.5, "&:hover": { bgcolor: "#e07d10", boxShadow: "none" } };
+  const btnDark    = { bgcolor: "var(--sa-btn-dark)", color: "#fff", fontWeight: 600, textTransform: "none", letterSpacing: 0, boxShadow: "none", borderRadius: 1.5, "&:hover": { bgcolor: "var(--sa-btn-dark-hover)", boxShadow: "none" } };
+  const btnSubtle  = { bgcolor: "var(--sa-btn-inactive)", color: "var(--sa-btn-inactive-text)", fontWeight: 600, textTransform: "none", letterSpacing: 0, boxShadow: "none", borderRadius: 1.5, "&:hover": { bgcolor: "var(--sa-btn-inactive-hover)", boxShadow: "none" } };
 
   // isFullscreen=true → sticky headers, no outline, borderRadius 0
   const editableCellSx = (isEditing, align = "center") => ({
@@ -643,8 +645,8 @@ export default function PreRef({ districtSlug, onBack, onNavigateToPost }) {
     lineHeight: 1.25,
     ...(isEditing
       ? {
-          bgcolor: "rgba(255,255,255,0.72)",
-          outline: "2px dashed rgba(0,0,0,0.35)",
+          bgcolor: "var(--sheet-edit-bg)",
+          outline: "1px dashed var(--sa-input-border)",
           outlineOffset: "-6px",
         }
       : {}),
@@ -654,17 +656,17 @@ export default function PreRef({ districtSlug, onBack, onNavigateToPost }) {
     const val = row.include;
     if (!isEditing) return val;
 
-    const selectedBg = (x) => (x === val ? "primary.main" : "#e8e8e8");
-    const selectedText = (x) => (x === val ? "#fff" : "#111");
+    const selectedBg = (x) => (x === val ? "primary.main" : "var(--sa-btn-inactive)");
+    const selectedText = (x) => (x === val ? "#fff" : "var(--sa-btn-inactive-text)");
     const chipSx = (x) => ({
       px: 1.2,
       py: 0.6,
       borderRadius: 2,
       bgcolor: selectedBg(x),
       color: selectedText(x),
-      fontWeight: 900,
+      fontWeight: 700,
       fontSize: 12,
-      letterSpacing: 1,
+      letterSpacing: 0.2,
       cursor: "pointer",
       userSelect: "none",
       "&:hover": { opacity: 0.9 },
@@ -685,10 +687,10 @@ export default function PreRef({ districtSlug, onBack, onNavigateToPost }) {
           whiteSpace: "pre-line",
           lineHeight: 1.4,
           p: "3px 8px",
-          bgcolor: "#fff",
+          bgcolor: "var(--sheet-bg)",
           verticalAlign: "middle",
           "&:focus-within": {
-            outline: "2px solid #1a73e8",
+            outline: "2px solid var(--orange)",
             outlineOffset: "-2px",
             position: "relative",
             zIndex: 1,
@@ -699,7 +701,7 @@ export default function PreRef({ districtSlug, onBack, onNavigateToPost }) {
     return (
     <Paper
       sx={{
-        bgcolor: isFullscreen ? "#fff" : "#f6f6f6",
+        bgcolor: "var(--sheet-bg)",
         borderRadius: isFullscreen ? 0 : "0 0 8px 8px",
         position: "relative",
         overflow: isFullscreen ? "visible" : "hidden",
@@ -712,7 +714,7 @@ export default function PreRef({ districtSlug, onBack, onNavigateToPost }) {
           stickyHeader={isFullscreen}
           sx={{
             tableLayout: "fixed",
-            "& td, & th": { border: isFullscreen ? "1px solid #e0e0e0" : "1px solid rgba(0,0,0,0.35)", color: "#000" },
+            "& td, & th": { border: "1px solid var(--sheet-border)", color: "var(--sheet-text)" },
             ...(isFullscreen ? { "& td": { height: 40 } } : {}),
           }}
         >
@@ -731,13 +733,14 @@ export default function PreRef({ districtSlug, onBack, onNavigateToPost }) {
                   sx={{
                     position: "relative",
                     fontSize: 11,
-                    fontWeight: isFullscreen ? 600 : 800,
-                    letterSpacing: isFullscreen ? 1 : 2,
-                    py: isFullscreen ? 1.25 : 2,
+                    fontWeight: 600,
+                    letterSpacing: 0,
+                    py: 1.25,
                     whiteSpace: "pre-line",
-                    bgcolor: isFullscreen ? "#f8f9fa" : "#fff",
-                    color: isFullscreen ? "#555" : "#000",
-                    borderBottom: isFullscreen ? "2px solid #c0c0c0 !important" : undefined,
+                    lineHeight: 1.35,
+                    bgcolor: "var(--sheet-head-bg)",
+                    color: "var(--sheet-head-text)",
+                    borderBottom: "1px solid var(--sa-border) !important",
                     userSelect: "none",
                     overflow: "hidden",
                   }}
@@ -749,8 +752,8 @@ export default function PreRef({ districtSlug, onBack, onNavigateToPost }) {
                         <Box
                           component="span"
                           sx={{
-                            fontSize: 8, fontWeight: 800, fontFamily: "monospace", cursor: "default",
-                            color: "#1a73e8",
+                            fontSize: 8, fontWeight: 700, fontFamily: "monospace", cursor: "default",
+                            color: "var(--sheet-link)",
                             bgcolor: "rgba(66,133,244,0.12)",
                             borderRadius: 0.5, px: 0.5, py: 0.1, lineHeight: 1.6,
                           }}
@@ -791,10 +794,10 @@ export default function PreRef({ districtSlug, onBack, onNavigateToPost }) {
               return (
               <TableRow
                 key={row.id}
-                sx={{ bgcolor: isFullscreen ? "#fff" : isEditing ? "rgba(242,140,24,0.10)" : "transparent" }}
+                sx={{ bgcolor: isEditing ? "var(--sheet-edit-bg)" : "var(--sheet-bg)" }}
               >
                 <TableCell
-                  sx={{ width: 140, ...cellSx("center"), fontWeight: 800 }}
+                  sx={{ width: 140, ...cellSx("center"), fontWeight: 700 }}
                 >
                   {isEditing ? (
                     <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
@@ -802,7 +805,7 @@ export default function PreRef({ districtSlug, onBack, onNavigateToPost }) {
                         size="small"
                         onClick={() => void deleteRow(row.id)}
                         sx={{
-                          color: "#b00020",
+                          color: "error.main",
                           bgcolor: "rgba(176,0,32,0.08)",
                           "&:hover": { bgcolor: "rgba(176,0,32,0.15)" },
                         }}
@@ -813,7 +816,7 @@ export default function PreRef({ districtSlug, onBack, onNavigateToPost }) {
                       <Box sx={{ flex: 1 }}>
                         <EditableText
                           rowId={row.id} field="priority" value={row.priority}
-                          align="center" fontWeight={800} letterSpacing={2}
+                          align="center" fontWeight={700} letterSpacing={0.4}
                           editMode={isEditing} updateCell={updateCell}
                         />
                       </Box>
@@ -821,7 +824,7 @@ export default function PreRef({ districtSlug, onBack, onNavigateToPost }) {
                   ) : (
                     <EditableText
                       rowId={row.id} field="priority" value={row.priority}
-                      align="center" fontWeight={800} letterSpacing={2}
+                      align="center" fontWeight={700} letterSpacing={0.4}
                       editMode={isEditing} updateCell={updateCell}
                     />
                   )}
@@ -830,14 +833,14 @@ export default function PreRef({ districtSlug, onBack, onNavigateToPost }) {
                 <TableCell sx={{ width: 170, ...cellSx("center") }}>
                   <EditableText
                     rowId={row.id} field="reportTag" value={row.reportTag}
-                    align="center" letterSpacing={2} editMode={isEditing} updateCell={updateCell}
+                    align="center" letterSpacing={0.4} editMode={isEditing} updateCell={updateCell}
                   />
                 </TableCell>
 
                 <TableCell sx={{ minWidth: 360, ...cellSx("left") }}>
                   <EditableText
                     rowId={row.id} field="project" value={row.project}
-                    align="left" multiline minRows={2} letterSpacing={0.5}
+                    align="left" multiline minRows={2} letterSpacing={0}
                     editMode={isEditing} updateCell={updateCell}
                   />
                 </TableCell>
@@ -849,21 +852,21 @@ export default function PreRef({ districtSlug, onBack, onNavigateToPost }) {
                 <TableCell sx={{ width: 140, ...cellSx("center") }}>
                   <EditableText
                     rowId={row.id} field="qty" value={row.qty}
-                    align="center" letterSpacing={2} editMode={isEditing} updateCell={updateCell}
+                    align="center" letterSpacing={0.4} editMode={isEditing} updateCell={updateCell}
                   />
                 </TableCell>
 
                 <TableCell sx={{ width: 120, ...cellSx("center") }}>
                   <EditableText
                     rowId={row.id} field="unit" value={row.unit}
-                    align="center" letterSpacing={2} editMode={isEditing} updateCell={updateCell}
+                    align="center" letterSpacing={0.4} editMode={isEditing} updateCell={updateCell}
                   />
                 </TableCell>
 
-                <TableCell sx={{ width: 150, ...cellSx("center"), fontWeight: 800 }}>
+                <TableCell sx={{ width: 150, ...cellSx("center"), fontWeight: 700 }}>
                   <EditableText
                     rowId={row.id} field="cost" value={row.cost}
-                    align="center" fontWeight={800} letterSpacing={2}
+                    align="center" fontWeight={700} letterSpacing={0.4}
                     editMode={isEditing} updateCell={updateCell}
                   />
                 </TableCell>
@@ -897,7 +900,7 @@ export default function PreRef({ districtSlug, onBack, onNavigateToPost }) {
                     ) : (
                       <EditableText
                         rowId={row.id} field={field} value={row[field]}
-                        align="center" letterSpacing={1} editMode={isEditing} updateCell={updateCell}
+                        align="center" letterSpacing={0.2} editMode={isEditing} updateCell={updateCell}
                       />
                     )}
                   </TableCell>
@@ -914,7 +917,7 @@ export default function PreRef({ districtSlug, onBack, onNavigateToPost }) {
   };
 
   return (
-    <Box sx={{ bgcolor: "var(--sa-card)", borderRadius: 2, pt: { xs: 2.5, md: 4.5 }, pb: 0 }}>
+    <Box sx={{ bgcolor: "var(--sa-card)", borderRadius: 3, boxShadow: "var(--sa-shadow)", overflow: "hidden", pt: { xs: 2.5, md: 3 }, pb: 0 }}>
       {/* ── Header ── */}
       <Box
         sx={{
@@ -926,14 +929,14 @@ export default function PreRef({ districtSlug, onBack, onNavigateToPost }) {
         }}
       >
         <Box sx={{ display: "flex", alignItems: "center", gap: 1.5, flexWrap: "wrap", flex: 1 }}>
-          <Typography sx={{ color: "var(--sa-text)", letterSpacing: 6, fontWeight: 500, fontSize: { xs: 26, md: 34 } }}>
+          <Typography component="h2" sx={{ color: "var(--sa-text)", letterSpacing: "-0.015em", fontWeight: 600, fontSize: { xs: 20, md: 22 } }}>
             Pre-Ref
           </Typography>
           {editMode && (
             <Chip
-              label="EDIT MODE"
+              label="Editing"
               size="small"
-              sx={{ ml: 2, bgcolor: "primary.main", color: "#fff", fontWeight: 800, letterSpacing: 2 }}
+              sx={{ ml: 0.5, bgcolor: "var(--sa-accent-soft)", color: "var(--orange)", fontWeight: 600, letterSpacing: 0 }}
             />
           )}
         </Box>
@@ -1014,11 +1017,11 @@ export default function PreRef({ districtSlug, onBack, onNavigateToPost }) {
           px: { xs: 2.5, md: 4.5 },
         }}
       >
-        <Typography sx={{ color: "var(--sa-text-dim)", letterSpacing: 4, fontSize: 12 }}>
-          {districtName}
+        <Typography sx={{ color: "var(--sa-text-muted)", fontSize: 13 }}>
+          {rows.length} {rows.length === 1 ? "project" : "projects"}
         </Typography>
-        <Typography sx={{ color: "var(--sa-text-dim)", fontSize: 12, letterSpacing: 1.5 }}>
-          {selectedLabel}
+        <Typography sx={{ color: "var(--sa-text-muted)", fontSize: 13 }}>
+          Sorted by {String(selectedLabel ?? "").toLowerCase()}
         </Typography>
       </Box>
 
@@ -1030,11 +1033,11 @@ export default function PreRef({ districtSlug, onBack, onNavigateToPost }) {
         anchorOrigin={{ vertical: "bottom", horizontal: "right" }}
         transformOrigin={{ vertical: "top", horizontal: "right" }}
         PaperProps={{
-          sx: { mt: 1, width: 320, borderRadius: 2, border: "2px solid rgba(242,140,24,0.55)", overflow: "hidden" },
+          sx: { mt: 1, width: 320, overflow: "hidden" },
         }}
       >
         <Box sx={{ px: 2, pt: 1.5, pb: 1 }}>
-          <Typography sx={{ fontWeight: 800, letterSpacing: 2, fontSize: 12 }}>FILTER / SORT</Typography>
+          <Typography sx={{ fontWeight: 600, fontSize: 13, color: "var(--sa-text)" }}>Filter and sort</Typography>
         </Box>
 
         <Box sx={{ px: 2, pb: 1.5 }}>
@@ -1052,7 +1055,7 @@ export default function PreRef({ districtSlug, onBack, onNavigateToPost }) {
                 key={v}
                 variant={includeFilter === v ? "contained" : "outlined"}
                 onClick={() => setIncludeFilter(v)}
-                sx={{ flex: 1, textTransform: "none" }}
+                sx={{ flex: 1, textTransform: "none", fontSize: 13, whiteSpace: "nowrap", px: 1, minWidth: 0 }}
               >
                 {v === "all" ? "All" : `Include ${v}`}
               </Button>
@@ -1076,7 +1079,7 @@ export default function PreRef({ districtSlug, onBack, onNavigateToPost }) {
         <Box sx={{ px: 2, py: 1.25, display: "flex", justifyContent: "flex-end", gap: 1 }}>
           <Button
             onClick={() => { setSelectedSort("priority-asc"); setIncludeFilter("all"); setSearchTerm(""); closeFilterMenu(); }}
-            sx={{ textTransform: "none", letterSpacing: 1 }}
+            sx={{ textTransform: "none", letterSpacing: 0.2 }}
           >
             Reset
           </Button>
@@ -1101,11 +1104,12 @@ export default function PreRef({ districtSlug, onBack, onNavigateToPost }) {
               position: "absolute",
               top: 8,
               right: 8,
-              bgcolor: "rgba(255,255,255,0.9)",
-              color: "#555",
-              boxShadow: 1,
+              bgcolor: "var(--sa-card)",
+              color: "var(--sa-text-dim)",
+              border: "1px solid var(--sa-border)",
+              boxShadow: "none",
               zIndex: 2,
-              "&:hover": { bgcolor: "#fff", color: "#111" },
+              "&:hover": { bgcolor: "var(--sa-elevated)", color: "var(--sa-text)" },
             }}
           >
             <FullscreenIcon fontSize="small" />
@@ -1117,7 +1121,7 @@ export default function PreRef({ districtSlug, onBack, onNavigateToPost }) {
       <Dialog
         open={fullscreenOpen}
         fullScreen
-        PaperProps={{ sx: { display: "flex", flexDirection: "column", bgcolor: "#f6f6f6" } }}
+        PaperProps={{ sx: { display: "flex", flexDirection: "column", bgcolor: "var(--sa-base)" } }}
       >
         {/* Toolbar */}
         <Box
@@ -1133,11 +1137,11 @@ export default function PreRef({ districtSlug, onBack, onNavigateToPost }) {
           }}
         >
           <Box sx={{ flex: 1, minWidth: 0 }}>
-            <Typography sx={{ fontWeight: 700, letterSpacing: 4, fontSize: 20, color: "var(--sa-text)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+            <Typography sx={{ fontWeight: 700, letterSpacing: 0.5, fontSize: 20, color: "var(--sa-text)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
               Pre-Ref — {districtName}
             </Typography>
-            <Typography sx={{ fontSize: 11, letterSpacing: 2, color: "var(--sa-text-dim)", mt: 0.25 }}>
-              {editMode ? "EDIT MODE" : "VIEW MODE"} · {rows.length} {rows.length === 1 ? "row" : "rows"} visible
+            <Typography sx={{ fontSize: 11, letterSpacing: 0.4, color: "var(--sa-text-dim)", mt: 0.25 }}>
+              {editMode ? "Editing" : "Viewing"} · {rows.length} {rows.length === 1 ? "row" : "rows"} visible
             </Typography>
           </Box>
 
@@ -1146,7 +1150,7 @@ export default function PreRef({ districtSlug, onBack, onNavigateToPost }) {
               variant="contained"
               startIcon={<AddIcon />}
               onClick={addRow}
-              sx={{ bgcolor: "#4a4a4a", color: "#fff", fontWeight: 700, letterSpacing: 1.5, boxShadow: "none", flexShrink: 0, "&:hover": { bgcolor: "#333", boxShadow: "none" } }}
+              sx={{ bgcolor: "var(--sa-btn-dark)", color: "#fff", fontWeight: 700, letterSpacing: 0.3, boxShadow: "none", flexShrink: 0, "&:hover": { bgcolor: "var(--sa-btn-dark-hover)", boxShadow: "none" } }}
             >
               Add Row
             </Button>
@@ -1167,7 +1171,7 @@ export default function PreRef({ districtSlug, onBack, onNavigateToPost }) {
             <>
               <Button
                 onClick={handleFullscreenCancel}
-                sx={{ color: "var(--sa-text-dim)", fontWeight: 700, letterSpacing: 1.5, flexShrink: 0, "&:hover": { color: "var(--sa-text)" } }}
+                sx={{ color: "var(--sa-text-dim)", fontWeight: 700, letterSpacing: 0.3, flexShrink: 0, "&:hover": { color: "var(--sa-text)" } }}
               >
                 Cancel
               </Button>
@@ -1176,7 +1180,7 @@ export default function PreRef({ districtSlug, onBack, onNavigateToPost }) {
                 startIcon={<DoneIcon />}
                 onClick={handleFullscreenDone}
                 disabled={fullscreenSaving}
-                sx={{ bgcolor: "#f28c18", color: "#fff", fontWeight: 800, letterSpacing: 2, px: 2.5, flexShrink: 0, boxShadow: "none", "&:hover": { bgcolor: "#e07d10", boxShadow: "none" } }}
+                sx={{ bgcolor: "#f28c18", color: "#fff", fontWeight: 700, letterSpacing: 0.4, px: 2.5, flexShrink: 0, boxShadow: "none", "&:hover": { bgcolor: "#e07d10", boxShadow: "none" } }}
               >
                 {fullscreenSaving ? "Saving…" : "Save & Close"}
               </Button>
@@ -1187,13 +1191,13 @@ export default function PreRef({ districtSlug, onBack, onNavigateToPost }) {
                 variant="contained"
                 startIcon={<EditIcon />}
                 onClick={() => setEditMode(true)}
-                sx={{ bgcolor: "#f28c18", color: "#fff", fontWeight: 800, letterSpacing: 2, px: 2.5, flexShrink: 0, boxShadow: "none", "&:hover": { bgcolor: "#e07d10", boxShadow: "none" } }}
+                sx={{ bgcolor: "#f28c18", color: "#fff", fontWeight: 700, letterSpacing: 0.4, px: 2.5, flexShrink: 0, boxShadow: "none", "&:hover": { bgcolor: "#e07d10", boxShadow: "none" } }}
               >
                 Edit
               </Button>
               <Button
                 onClick={handleFullscreenCancel}
-                sx={{ color: "var(--sa-text-dim)", fontWeight: 700, letterSpacing: 1.5, flexShrink: 0, "&:hover": { color: "var(--sa-text)" } }}
+                sx={{ color: "var(--sa-text-dim)", fontWeight: 700, letterSpacing: 0.3, flexShrink: 0, "&:hover": { color: "var(--sa-text)" } }}
               >
                 Close
               </Button>
@@ -1213,7 +1217,7 @@ export default function PreRef({ districtSlug, onBack, onNavigateToPost }) {
         onClose={() => !exporting && setExportDialogOpen(false)}
         slotProps={{ paper: { sx: { borderRadius: 3, p: 1, maxWidth: 480 } } }}
       >
-        <DialogTitle sx={{ fontWeight: 800, letterSpacing: 2, fontSize: 16 }}>
+        <DialogTitle>
           Export to Post-Referendum
         </DialogTitle>
         <DialogContent>
@@ -1246,7 +1250,7 @@ export default function PreRef({ districtSlug, onBack, onNavigateToPost }) {
           <Button
             onClick={() => setExportDialogOpen(false)}
             disabled={exporting}
-            sx={{ color: "var(--sa-text-dim)", fontWeight: 700, letterSpacing: 1.5, "&:hover": { color: "var(--sa-text)" } }}
+            sx={{ color: "var(--sa-text-dim)", fontWeight: 700, letterSpacing: 0.3, "&:hover": { color: "var(--sa-text)" } }}
           >
             Cancel
           </Button>
@@ -1254,7 +1258,7 @@ export default function PreRef({ districtSlug, onBack, onNavigateToPost }) {
             variant="contained"
             onClick={handleExport}
             disabled={exporting}
-            sx={{ bgcolor: "#f28c18", color: "#fff", fontWeight: 800, letterSpacing: 2, boxShadow: "none", "&:hover": { bgcolor: "#e07d10", boxShadow: "none" } }}
+            sx={{ bgcolor: "#f28c18", color: "#fff", fontWeight: 700, letterSpacing: 0.4, boxShadow: "none", "&:hover": { bgcolor: "#e07d10", boxShadow: "none" } }}
           >
             {exporting ? "Exporting…" : "Confirm Export"}
           </Button>
@@ -1267,7 +1271,7 @@ export default function PreRef({ districtSlug, onBack, onNavigateToPost }) {
         onClose={() => setCancelConfirmOpen(false)}
         slotProps={{ paper: { sx: { borderRadius: 3, p: 1, maxWidth: 400 } } }}
       >
-        <DialogTitle sx={{ fontWeight: 800, letterSpacing: 1.5, fontSize: 15 }}>
+        <DialogTitle>
           Discard changes?
         </DialogTitle>
         <DialogContent>
@@ -1278,14 +1282,14 @@ export default function PreRef({ districtSlug, onBack, onNavigateToPost }) {
         <DialogActions sx={{ px: 3, pb: 2, gap: 1 }}>
           <Button
             onClick={() => setCancelConfirmOpen(false)}
-            sx={{ color: "var(--sa-text-dim)", fontWeight: 700, letterSpacing: 1.5, "&:hover": { color: "var(--sa-text)" } }}
+            sx={{ color: "var(--sa-text-dim)", fontWeight: 700, letterSpacing: 0.3, "&:hover": { color: "var(--sa-text)" } }}
           >
             Keep Editing
           </Button>
           <Button
             variant="contained"
             onClick={handleConfirmDiscard}
-            sx={{ bgcolor: "#d32f2f", color: "#fff", fontWeight: 800, letterSpacing: 1.5, boxShadow: "none", "&:hover": { bgcolor: "#b71c1c", boxShadow: "none" } }}
+            sx={{ bgcolor: "#d32f2f", color: "#fff", fontWeight: 700, letterSpacing: 0.3, boxShadow: "none", "&:hover": { bgcolor: "#b71c1c", boxShadow: "none" } }}
           >
             Discard Changes
           </Button>

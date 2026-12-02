@@ -5,7 +5,7 @@ import { DistrictsProvider } from "./hooks/useDistricts";
 import { ColorModeProvider } from "./context/ColorModeContext";
 
 import Login from "./pages/login";
-import DistrictPage from "./pages/DistrictPage";
+import DistrictPage from "./pages/districtPage";
 import Home from "./pages/home";
 import DistrictsManage from "./pages/districtsManage";
 

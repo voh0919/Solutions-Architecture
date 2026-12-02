@@ -58,43 +58,50 @@ export default function DistrictPage() {
   };
 
   return (
-    <Box sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
+    <Box sx={{ display: "flex", flexDirection: "column", gap: 2.5 }}>
 
-      {/* District title */}
-      <Box sx={{ bgcolor: "var(--sa-card)", borderRadius: 2, px: { xs: 2.5, md: 4.5 }, py: { xs: 2, md: 2.5 } }}>
-        <Typography
-          sx={{
-            color: "var(--sa-text)",
-            letterSpacing: 6,
-            fontWeight: 700,
-            fontSize: { xs: 18, md: 22 },
-            textTransform: "uppercase",
-          }}
-        >
-          {districtLabel}
-        </Typography>
-      </Box>
-
-      {/* Section tab bar */}
-      <Box sx={{ bgcolor: "var(--sa-card)", borderRadius: 2 }}>
+      {/* District title + section tabs, one header card */}
+      <Box sx={{ bgcolor: "var(--sa-card)", borderRadius: 3, boxShadow: "var(--sa-shadow)", overflow: "hidden" }}>
+        <Box sx={{ px: { xs: 2.5, md: 4 }, pt: { xs: 2.5, md: 3 }, pb: 1 }}>
+          <Typography sx={{ fontSize: 12, fontWeight: 600, letterSpacing: "0.08em", textTransform: "uppercase", color: "var(--sa-text-muted)" }}>
+            District
+          </Typography>
+          <Typography
+            component="h1"
+            sx={{
+              mt: 0.5,
+              color: "var(--sa-text)",
+              letterSpacing: "-0.02em",
+              fontWeight: 700,
+              fontSize: { xs: 22, md: 28 },
+              lineHeight: 1.2,
+            }}
+          >
+            {districtLabel}
+          </Typography>
+        </Box>
         <Tabs
           value={tabValue}
           onChange={(_, next) => setView(next)}
           variant="scrollable"
           scrollButtons="auto"
-          TabIndicatorProps={{ style: { backgroundColor: "#f28c18", height: 3 } }}
+          TabIndicatorProps={{ style: { backgroundColor: "#f28c18", height: 2 } }}
           sx={{
-            px: { xs: 1, md: 2 },
+            px: { xs: 1, md: 2.5 },
+            borderTop: "1px solid var(--sa-border-dim)",
+            minHeight: 48,
             "& .MuiTab-root": {
               color: "var(--sa-text-dim)",
-              fontWeight: 700,
-              letterSpacing: 1.5,
-              fontSize: 11,
-              minHeight: 52,
-              py: 1.5,
-              px: 2.5,
+              fontWeight: 600,
+              letterSpacing: 0,
+              fontSize: 14,
+              minHeight: 48,
+              py: 1,
+              px: 1.75,
               gap: 0.75,
-              "&.Mui-selected": { color: "#f28c18" },
+              "&:hover": { color: "var(--sa-text)" },
+              "&.Mui-selected": { color: "var(--sa-text)" },
+              "&.Mui-selected svg": { color: "#f28c18" },
             },
             "& .MuiTabScrollButton-root": { color: "var(--sa-text-dim)" },
           }}

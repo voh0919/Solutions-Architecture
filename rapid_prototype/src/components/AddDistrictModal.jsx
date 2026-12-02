@@ -129,10 +129,10 @@ export default function AddDistrictModal({ open, onClose }) {
       <DialogContent sx={{ p: 0 }}>
         {/* Header */}
         <Box sx={{ bgcolor: "#2b2b2b", px: 4, py: 3, borderBottom: "1px solid rgba(255,255,255,0.07)" }}>
-          <Typography sx={{ letterSpacing: 5, fontWeight: 800, fontSize: 11, color: "rgba(255,255,255,0.4)", mb: 0.75 }}>
-            SOLUTIONS ARCHITECTURE
+          <Typography sx={{ letterSpacing: 0.5, fontWeight: 700, fontSize: 11, color: "rgba(255,255,255,0.4)", mb: 0.75 }}>
+            Solutions Architecture
           </Typography>
-          <Typography sx={{ fontSize: 22, fontWeight: 700, letterSpacing: 2 }}>
+          <Typography sx={{ fontSize: 22, fontWeight: 700, letterSpacing: 0.4 }}>
             Add New District
           </Typography>
           <Box sx={{ width: 48, height: 2, bgcolor: "rgba(242,140,24,0.9)", mt: 1.5 }} />
@@ -144,7 +144,7 @@ export default function AddDistrictModal({ open, onClose }) {
           <Box>
             <Box sx={{ display: "flex", alignItems: "center", gap: 1.5, mb: 2 }}>
               <WarningAmberIcon sx={{ color: "rgba(242,140,24,0.85)", fontSize: 18 }} />
-              <Typography sx={{ fontSize: 11, fontWeight: 800, letterSpacing: 3, color: "rgba(242,140,24,0.85)" }}>
+              <Typography sx={{ fontSize: 11, fontWeight: 700, letterSpacing: 0.5, color: "rgba(242,140,24,0.85)" }}>
                 IMPORTANT NOTICES — PLEASE READ CAREFULLY
               </Typography>
             </Box>
@@ -166,7 +166,7 @@ export default function AddDistrictModal({ open, onClose }) {
                   <Typography sx={{ color: "rgba(242,140,24,0.6)", fontSize: 12, lineHeight: 1, mt: 0.25, flexShrink: 0, fontWeight: 700 }}>
                     {i + 1}.
                   </Typography>
-                  <Typography sx={{ fontSize: 12, color: "rgba(255,255,255,0.72)", lineHeight: 1.8, letterSpacing: 0.3 }}>
+                  <Typography sx={{ fontSize: 12, color: "rgba(255,255,255,0.72)", lineHeight: 1.8, letterSpacing: 0 }}>
                     {text}
                   </Typography>
                 </Box>
@@ -194,7 +194,7 @@ export default function AddDistrictModal({ open, onClose }) {
               >
                 {agreed && <CheckIcon sx={{ fontSize: 13, color: "rgba(242,140,24,0.95)" }} />}
               </Box>
-              <Typography sx={{ fontSize: 12, color: "rgba(255,255,255,0.7)", letterSpacing: 0.3, lineHeight: 1.6 }}>
+              <Typography sx={{ fontSize: 12, color: "rgba(255,255,255,0.7)", letterSpacing: 0, lineHeight: 1.6 }}>
                 I have read and understood the above notices and confirm I am an authorized Solutions Architecture representative permitted to create this district record.
               </Typography>
             </Box>
@@ -204,8 +204,8 @@ export default function AddDistrictModal({ open, onClose }) {
 
           {/* District Info Form */}
           <Box>
-            <Typography sx={{ fontSize: 11, fontWeight: 800, letterSpacing: 3, color: "rgba(255,255,255,0.45)", mb: 3 }}>
-              DISTRICT INFORMATION
+            <Typography sx={{ fontSize: 11, fontWeight: 700, letterSpacing: 0.5, color: "rgba(255,255,255,0.45)", mb: 3 }}>
+              District information
             </Typography>
 
             <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "1fr 1fr" }, gap: 2.5 }}>
@@ -300,7 +300,7 @@ export default function AddDistrictModal({ open, onClose }) {
           </Box>
 
           {error && (
-            <Typography sx={{ fontSize: 12, color: "#f44336", letterSpacing: 0.3 }}>
+            <Typography sx={{ fontSize: 12, color: "#f44336", letterSpacing: 0 }}>
               {error}
             </Typography>
           )}
@@ -311,7 +311,7 @@ export default function AddDistrictModal({ open, onClose }) {
               onClick={handleClose}
               sx={{
                 color: "var(--sa-text-dim)",
-                letterSpacing: 1.5,
+                letterSpacing: 0.3,
                 fontSize: 11,
                 fontWeight: 700,
                 px: 2,
@@ -326,8 +326,8 @@ export default function AddDistrictModal({ open, onClose }) {
               sx={{
                 bgcolor: "#f28c18",
                 color: "#fff",
-                fontWeight: 800,
-                letterSpacing: 2,
+                fontWeight: 700,
+                letterSpacing: 0.4,
                 fontSize: 11,
                 px: 4,
                 py: 1.2,

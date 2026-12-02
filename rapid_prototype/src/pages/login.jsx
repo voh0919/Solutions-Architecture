@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth0 } from "@auth0/auth0-react";
 
+import logo from "../assets/logo.png";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import Paper from "@mui/material/Paper";
@@ -30,28 +31,35 @@ export default function Login() {
     <Box
       sx={{
         minHeight: "100vh",
-        bgcolor: "var(--charcoal-2)",
+        bgcolor: "var(--sa-base)",
+        backgroundImage: "radial-gradient(1200px 600px at 50% -10%, rgba(242,140,24,0.10), transparent 60%)",
+        px: 2,
         display: "grid",
         placeItems: "center",
       }}
     >
       <Paper
-        elevation={6}
+        elevation={0}
         sx={{
-          width: 380,
-          p: 4,
-          borderRadius: 2,
+          width: "100%",
+          maxWidth: 400,
+          p: { xs: 3, sm: 4.5 },
+          borderRadius: 4,
+          border: "1px solid var(--sa-border)",
+          boxShadow: "0 24px 48px rgba(0,0,0,0.35)",
         }}
       >
-        <Typography
-          sx={{
-            textAlign: "center",
-            letterSpacing: 4,
-            fontWeight: 600,
-            mb: 3,
-          }}
-        >
-          LOGIN
+        <Box
+          component="img"
+          src={logo}
+          alt="Solutions Architecture"
+          sx={{ height: 30, display: "block", mx: "auto", mb: 3, filter: "brightness(0) invert(1)", opacity: 0.92 }}
+        />
+        <Typography component="h1" sx={{ textAlign: "center", fontWeight: 700, fontSize: 22, letterSpacing: "-0.015em" }}>
+          Log in
+        </Typography>
+        <Typography sx={{ textAlign: "center", color: "text.secondary", fontSize: 14, mt: 0.75, mb: 2 }}>
+          Contract Manager for district capital projects
         </Typography>
 
         <form onSubmit={handleLogin}>
@@ -76,18 +84,20 @@ export default function Login() {
             fullWidth
             variant="contained"
             type="submit"
-            sx={{ mt: 3, py: 1.2, letterSpacing: 2 }}
+            size="large"
+            sx={{ mt: 3, py: 1.25, color: "#fff" }}
           >
             Log In
           </Button>
         </form>
 
-        <Divider sx={{ my: 3 }}>OR</Divider>
+        <Divider sx={{ my: 3, color: "text.secondary", fontSize: 12 }}>or</Divider>
 
         <Button
           fullWidth
           variant="outlined"
-          sx={{ py: 1.2, letterSpacing: 1.5 }}
+          size="large"
+          sx={{ py: 1.25, borderColor: "var(--sa-input-border)", color: "var(--sa-text)", "&:hover": { borderColor: "#f28c18", bgcolor: "var(--sa-accent-soft)" } }}
           onClick={() =>
             loginWithRedirect({
               appState: { returnTo: "/home" },

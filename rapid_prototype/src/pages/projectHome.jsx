@@ -1,6 +1,7 @@
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
+import LocationOnOutlinedIcon from "@mui/icons-material/LocationOnOutlined";
 import { useDistricts } from "../hooks/useDistricts";
 
 function genericBlurb(name) {
@@ -13,8 +14,8 @@ function GoogleMapEmbed({ query }) {
     <Box
       sx={{
         width: "100%",
-        height: 260,
-        borderRadius: 2,
+        height: 300,
+        borderRadius: 2.5,
         overflow: "hidden",
         border: "1px solid var(--sa-border)",
       }}
@@ -50,9 +51,10 @@ export default function ProjectHome({ districtSlug, onSelect }) {
     <Box
       sx={{
         bgcolor: "var(--sa-card)",
-        borderRadius: 2,
-        px: { xs: 3, md: 7 },
-        py: { xs: 6, md: 10 },
+        borderRadius: 3,
+        boxShadow: "var(--sa-shadow)",
+        px: { xs: 3, md: 5 },
+        py: { xs: 4, md: 5 },
       }}
     >
       <Box
@@ -64,78 +66,51 @@ export default function ProjectHome({ districtSlug, onSelect }) {
         }}
       >
         <Box sx={{ color: "var(--sa-text)" }}>
-          <Typography
-            sx={{
-              letterSpacing: 5,
-              fontSize: 18,
-              fontWeight: 800,
-              mb: 1.5,
-            }}
-          >
-            District Overview
+          <Typography sx={{ fontSize: 18, fontWeight: 600, letterSpacing: "-0.01em" }}>
+            District overview
           </Typography>
 
-          <Typography
-            sx={{
-              fontSize: 26,
-              fontWeight: 700,
-              letterSpacing: 1.2,
-              lineHeight: 1.15,
-              textTransform: "uppercase",
-            }}
-          >
-            {info.title}
-          </Typography>
-
-          <Typography sx={{ mt: 1, fontSize: 12, letterSpacing: 2.2, color: "var(--sa-text-muted)" }}>
-            {info.location}
-          </Typography>
+          {info.location && (
+            <Box sx={{ display: "flex", alignItems: "center", gap: 0.75, mt: 1, color: "var(--sa-text-muted)" }}>
+              <LocationOnOutlinedIcon sx={{ fontSize: 16 }} />
+              <Typography sx={{ fontSize: 14 }}>{info.location}</Typography>
+            </Box>
+          )}
 
           {(info.studentCount || info.gradeRange) && (
-            <Box sx={{ display: "flex", gap: 3, mt: 1.5 }}>
+            <Box sx={{ display: "flex", gap: 1, mt: 2, flexWrap: "wrap" }}>
               {info.gradeRange && (
-                <Typography sx={{ fontSize: 11, letterSpacing: 2, color: "rgba(242,140,24,0.85)", fontWeight: 700 }}>
-                  GRADES {info.gradeRange}
-                </Typography>
+                <Box sx={{ px: 1.25, py: 0.5, borderRadius: 999, bgcolor: "var(--sa-accent-soft)", color: "var(--orange)", fontSize: 13, fontWeight: 600 }}>
+                  Grades {info.gradeRange}
+                </Box>
               )}
               {info.studentCount && (
-                <Typography sx={{ fontSize: 11, letterSpacing: 2, color: "var(--sa-text-muted)" }}>
-                  {info.studentCount} STUDENTS
-                </Typography>
+                <Box sx={{ px: 1.25, py: 0.5, borderRadius: 999, bgcolor: "var(--sa-hover-strong)", color: "var(--sa-text-dim)", fontSize: 13, fontWeight: 500 }}>
+                  {info.studentCount} students
+                </Box>
               )}
             </Box>
           )}
 
           <Typography
             sx={{
-              mt: 3,
+              mt: 2.5,
               color: "var(--sa-text-dim)",
-              letterSpacing: 1.4,
-              fontSize: 12,
-              lineHeight: 1.9,
+              fontSize: 15,
+              lineHeight: 1.65,
               maxWidth: 560,
             }}
           >
             {info.blurb}
           </Typography>
 
-          <Typography
-            sx={{
-              mt: 3,
-              color: "var(--sa-text-dim)",
-              letterSpacing: 1.4,
-              fontSize: 12,
-              lineHeight: 1.9,
-            }}
-          >
-          </Typography>
 
           {typeof onSelect === "function" && (
             <Box
               sx={{
                 display: "grid",
-                gridTemplateColumns: { xs: "1fr", sm: "repeat(3, 1fr)" },
-                gap: 1.5,
+                gridTemplateColumns: "1fr",
+                gap: 1,
                 mt: 3.5,
               }}
             >
@@ -149,27 +124,27 @@ export default function ProjectHome({ districtSlug, onSelect }) {
                   onClick={() => onSelect(key)}
                   sx={{
                     cursor: "pointer",
-                    borderRadius: 2,
+                    borderRadius: 2.5,
                     border: "1px solid var(--sa-border)",
-                    px: 2,
+                    px: 2.25,
                     py: 1.75,
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "space-between",
-                    gap: 1,
+                    gap: 2,
                     transition: "border-color 150ms ease, background-color 150ms ease",
-                    "&:hover": { borderColor: "#f28c18", bgcolor: "rgba(242,140,24,0.04)" },
+                    "&:hover": { borderColor: "#f28c18", bgcolor: "var(--sa-accent-soft)", "& .goArrow": { color: "#f28c18", transform: "translateX(2px)" } },
                   }}
                 >
                   <Box>
-                    <Typography sx={{ fontWeight: 800, letterSpacing: 1.5, fontSize: 11, color: "var(--sa-text)", textTransform: "uppercase" }}>
+                    <Typography sx={{ fontWeight: 600, fontSize: 15, color: "var(--sa-text)" }}>
                       {label}
                     </Typography>
-                    <Typography sx={{ fontSize: 11, color: "var(--sa-text-dim)", mt: 0.4, letterSpacing: 0.3, lineHeight: 1.5 }}>
+                    <Typography sx={{ fontSize: 13, color: "var(--sa-text-muted)", mt: 0.25, lineHeight: 1.5 }}>
                       {desc}
                     </Typography>
                   </Box>
-                  <ArrowForwardIcon sx={{ fontSize: 14, color: "var(--sa-text-dim)", flexShrink: 0 }} />
+                  <ArrowForwardIcon className="goArrow" sx={{ fontSize: 18, color: "var(--sa-text-muted)", flexShrink: 0, transition: "all 150ms ease" }} />
                 </Box>
               ))}
             </Box>
@@ -180,10 +155,11 @@ export default function ProjectHome({ districtSlug, onSelect }) {
           <Box>
             <Typography
               sx={{
-                color: "var(--sa-text-dim)",
-                letterSpacing: 3.5,
+                color: "var(--sa-text-muted)",
                 fontSize: 12,
-                mb: 1.5,
+                fontWeight: 600,
+                letterSpacing: "0.08em",
+                mb: 1.25,
                 textTransform: "uppercase",
               }}
             >
