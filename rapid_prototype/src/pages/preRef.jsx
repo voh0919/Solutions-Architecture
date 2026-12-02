@@ -946,7 +946,7 @@ export default function PreRef({ districtSlug, onBack, onNavigateToPost }) {
           {editMode ? (
             <>
               <Button variant="contained" startIcon={<AddIcon />} onClick={addRow} sx={btnDark}>
-                Add Row
+                Add row
               </Button>
               <Button variant="contained" startIcon={<DoneIcon />} onClick={toggleEdit} sx={btnPrimary}>
                 Done
@@ -1153,7 +1153,7 @@ export default function PreRef({ districtSlug, onBack, onNavigateToPost }) {
               onClick={addRow}
               sx={{ bgcolor: "var(--sa-btn-dark)", color: "#fff", fontWeight: 700, letterSpacing: 0.3, boxShadow: "none", flexShrink: 0, "&:hover": { bgcolor: "var(--sa-btn-dark-hover)", boxShadow: "none" } }}
             >
-              Add Row
+              Add row
             </Button>
           )}
 
@@ -1261,7 +1261,7 @@ export default function PreRef({ districtSlug, onBack, onNavigateToPost }) {
             disabled={exporting}
             sx={{ bgcolor: "#f28c18", color: "var(--sa-on-accent)", fontWeight: 700, letterSpacing: 0.4, boxShadow: "none", "&:hover": { bgcolor: "#e07d10", boxShadow: "none" } }}
           >
-            {exporting ? "Exporting…" : "Confirm Export"}
+            {exporting ? "Exporting…" : "Confirm export"}
           </Button>
         </DialogActions>
       </Dialog>

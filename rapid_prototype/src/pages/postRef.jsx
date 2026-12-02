@@ -867,7 +867,7 @@ export default function PostRef({ districtSlug, onBack }) {
                         </Box>
                       </Box>
                       <Box>
-                        <Typography sx={{ fontSize: 9, fontWeight: 700, letterSpacing: 0.3, color: "text.secondary", mb: 0.3, textTransform: "uppercase" }}>
+                        <Typography sx={{ fontSize: 11, fontWeight: 500, color: "text.secondary", mb: 0.3 }}>
                           Category
                         </Typography>
                         <Select
@@ -1021,7 +1021,7 @@ export default function PostRef({ districtSlug, onBack }) {
             <>
               <Tooltip title={`New row will be assigned to "${active === "ALL PROJECTS" ? "no category" : active}". Switch tabs to add to a different category.`} placement="bottom">
                 <Button variant="contained" startIcon={<AddIcon />} onClick={addRow} sx={btnDark}>
-                  Add Row
+                  Add row
                 </Button>
               </Tooltip>
               <Button variant="contained" startIcon={<DoneIcon />} onClick={toggleEdit} sx={btnPrimary}>
@@ -1273,7 +1273,7 @@ export default function PostRef({ districtSlug, onBack }) {
               onClick={addRow}
               sx={{ bgcolor: "var(--sa-btn-dark)", color: "#fff", fontWeight: 700, letterSpacing: 0.3, boxShadow: "none", flexShrink: 0, "&:hover": { bgcolor: "var(--sa-btn-dark-hover)", boxShadow: "none" } }}
             >
-              Add Row
+              Add row
             </Button>
           )}
 
@@ -1386,10 +1386,10 @@ export default function PostRef({ districtSlug, onBack }) {
         </Box>
       </Dialog>
 
-      {/* ── Manage Categories Dialog ── */}
+      {/* ── Manage categories Dialog ── */}
       <Dialog open={categoryDialogOpen} onClose={() => setCategoryDialogOpen(false)} maxWidth="xs" fullWidth>
         <DialogTitle sx={{ pb: 1 }}>
-          Manage Categories
+          Manage categories
         </DialogTitle>
         <DialogContent sx={{ pt: 0 }}>
           <Typography variant="body2" sx={{ color: "text.secondary", mb: 2 }}>

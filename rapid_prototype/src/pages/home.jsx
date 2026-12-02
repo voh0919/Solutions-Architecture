@@ -36,14 +36,10 @@ export default function Home() {
           overflow: "hidden",
         }}
       >
-        <Box sx={{ position: "absolute", inset: "0 0 auto 0", height: 3, bgcolor: "var(--orange)" }} />
         <Box sx={{ maxWidth: 620 }}>
-          <Typography sx={{ fontSize: 12, fontWeight: 600, letterSpacing: "0.08em", textTransform: "uppercase", color: "var(--sa-accent-text)" }}>
-            Solutions Architecture
-          </Typography>
           <Typography
             component="h1"
-            sx={{ mt: 1, fontSize: { xs: 30, md: 40 }, fontWeight: 700, letterSpacing: "-0.025em", lineHeight: 1.1, color: "var(--sa-text)" }}
+            sx={{ fontSize: { xs: 30, md: 40 }, fontWeight: 700, letterSpacing: "-0.025em", lineHeight: 1.1, color: "var(--sa-text)" }}
           >
             District dashboards
           </Typography>
@@ -66,7 +62,7 @@ export default function Home() {
             "&:hover": { borderColor: "var(--orange)", bgcolor: "var(--sa-accent-soft)" },
           }}
         >
-          Manage Districts
+          Manage districts
         </Button>
       </Box>
 
@@ -80,7 +76,7 @@ export default function Home() {
           <Box sx={{ bgcolor: "var(--sa-card)", boxShadow: "var(--sa-shadow)", borderRadius: 2.5, p: 4, textAlign: "center" }}>
             <Typography sx={{ fontWeight: 600, color: "var(--sa-text)" }}>No districts yet</Typography>
             <Typography sx={{ mt: 0.5, fontSize: 14, color: "var(--sa-text-muted)" }}>
-              Add your first district from Manage Districts.
+              Add your first district from Manage districts.
             </Typography>
           </Box>
         )}
@@ -110,10 +106,9 @@ export default function Home() {
                   display: "flex",
                   alignItems: "flex-start",
                   gap: 2,
-                  transition: "box-shadow 150ms ease, transform 150ms ease",
+                  transition: "box-shadow 150ms ease",
                   "&:hover": {
-                    boxShadow: "0 0 0 1px var(--orange), 0 8px 24px rgba(0,0,0,0.12)",
-                    transform: "translateY(-1px)",
+                    boxShadow: "0 0 0 1px var(--orange)",
                     "& .goArrow": { color: "var(--sa-accent-text)", transform: "translateX(2px)" },
                   },
                 }}

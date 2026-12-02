@@ -26,14 +26,14 @@ const DISCLAIMERS = [
 
 const inputSx = {
   "& .MuiOutlinedInput-root": {
-    color: "#fff",
-    "& fieldset": { borderColor: "rgba(255,255,255,0.18)" },
-    "&:hover fieldset": { borderColor: "rgba(255,255,255,0.35)" },
+    color: "var(--sa-text)",
+    "& fieldset": { borderColor: "var(--sa-input-border)" },
+    "&:hover fieldset": { borderColor: "var(--sa-input-border)" },
     "&.Mui-focused fieldset": { borderColor: "rgba(242,140,24,0.8)" },
   },
-  "& .MuiInputLabel-root": { color: "rgba(255,255,255,0.5)" },
-  "& .MuiInputLabel-root.Mui-focused": { color: "rgba(242,140,24,0.9)" },
-  "& .MuiInputBase-input::placeholder": { color: "rgba(255,255,255,0.25)", opacity: 1 },
+  "& .MuiInputLabel-root": { color: "var(--sa-text-muted)" },
+  "& .MuiInputLabel-root.Mui-focused": { color: "var(--sa-accent-text)" },
+  "& .MuiInputBase-input::placeholder": { color: "var(--sa-input-border)", opacity: 1 },
 };
 
 const EMPTY = { name: "", location: "", studentCount: "", gradeRange: "", blurb: "" };
@@ -119,23 +119,23 @@ export default function AddDistrictModal({ open, onClose }) {
       fullWidth
       PaperProps={{
         sx: {
-          bgcolor: "#1c1c1c",
-          color: "#fff",
+          bgcolor: "var(--sa-card)",
+          color: "var(--sa-text)",
           borderRadius: 3,
-          border: "1px solid rgba(255,255,255,0.08)",
+          border: "1px solid var(--sa-border)",
         },
       }}
     >
       <DialogContent sx={{ p: 0 }}>
         {/* Header */}
-        <Box sx={{ bgcolor: "#2b2b2b", px: 4, py: 3, borderBottom: "1px solid rgba(255,255,255,0.07)" }}>
-          <Typography sx={{ letterSpacing: 0.5, fontWeight: 700, fontSize: 11, color: "rgba(255,255,255,0.4)", mb: 0.75 }}>
+        <Box sx={{ bgcolor: "var(--sa-card)", px: 4, py: 3, borderBottom: "1px solid var(--sa-border)" }}>
+          <Typography sx={{ letterSpacing: 0.5, fontWeight: 700, fontSize: 11, color: "var(--sa-text-muted)", mb: 0.75 }}>
             Solutions Architecture
           </Typography>
           <Typography sx={{ fontSize: 22, fontWeight: 700, letterSpacing: 0.4 }}>
-            Add New District
+            Add new district
           </Typography>
-          <Box sx={{ width: 48, height: 2, bgcolor: "rgba(242,140,24,0.9)", mt: 1.5 }} />
+          <Box sx={{ width: 48, height: 2, bgcolor: "var(--sa-accent-text)", mt: 1.5 }} />
         </Box>
 
         <Box sx={{ px: 4, py: 4, display: "flex", flexDirection: "column", gap: 4 }}>
@@ -143,9 +143,9 @@ export default function AddDistrictModal({ open, onClose }) {
           {/* Disclaimers */}
           <Box>
             <Box sx={{ display: "flex", alignItems: "center", gap: 1.5, mb: 2 }}>
-              <WarningAmberIcon sx={{ color: "rgba(242,140,24,0.85)", fontSize: 18 }} />
-              <Typography sx={{ fontSize: 11, fontWeight: 700, letterSpacing: 0.5, color: "rgba(242,140,24,0.85)" }}>
-                IMPORTANT NOTICES — PLEASE READ CAREFULLY
+              <WarningAmberIcon sx={{ color: "var(--sa-accent-text)", fontSize: 18 }} />
+              <Typography sx={{ fontSize: 11, fontWeight: 700, letterSpacing: 0.5, color: "var(--sa-accent-text)" }}>
+                Important notices
               </Typography>
             </Box>
 
@@ -166,7 +166,7 @@ export default function AddDistrictModal({ open, onClose }) {
                   <Typography sx={{ color: "rgba(242,140,24,0.6)", fontSize: 12, lineHeight: 1, mt: 0.25, flexShrink: 0, fontWeight: 700 }}>
                     {i + 1}.
                   </Typography>
-                  <Typography sx={{ fontSize: 12, color: "rgba(255,255,255,0.72)", lineHeight: 1.8, letterSpacing: 0 }}>
+                  <Typography sx={{ fontSize: 12, color: "var(--sa-text-dim)", lineHeight: 1.8, letterSpacing: 0 }}>
                     {text}
                   </Typography>
                 </Box>
@@ -183,7 +183,7 @@ export default function AddDistrictModal({ open, onClose }) {
                   height: 20,
                   borderRadius: 1,
                   border: "2px solid",
-                  borderColor: agreed ? "rgba(242,140,24,0.9)" : "rgba(255,255,255,0.25)",
+                  borderColor: agreed ? "rgba(242,140,24,0.9)" : "var(--sa-input-border)",
                   bgcolor: agreed ? "rgba(242,140,24,0.12)" : "transparent",
                   display: "flex",
                   alignItems: "center",
@@ -194,17 +194,17 @@ export default function AddDistrictModal({ open, onClose }) {
               >
                 {agreed && <CheckIcon sx={{ fontSize: 13, color: "rgba(242,140,24,0.95)" }} />}
               </Box>
-              <Typography sx={{ fontSize: 12, color: "rgba(255,255,255,0.7)", letterSpacing: 0, lineHeight: 1.6 }}>
+              <Typography sx={{ fontSize: 12, color: "var(--sa-text-dim)", letterSpacing: 0, lineHeight: 1.6 }}>
                 I have read and understood the above notices and confirm I am an authorized Solutions Architecture representative permitted to create this district record.
               </Typography>
             </Box>
           </Box>
 
-          <Divider sx={{ borderColor: "rgba(255,255,255,0.07)" }} />
+          <Divider sx={{ borderColor: "var(--sa-border)" }} />
 
           {/* District Info Form */}
           <Box>
-            <Typography sx={{ fontSize: 11, fontWeight: 700, letterSpacing: 0.5, color: "rgba(255,255,255,0.45)", mb: 3 }}>
+            <Typography sx={{ fontSize: 11, fontWeight: 700, letterSpacing: 0.5, color: "var(--sa-text-muted)", mb: 3 }}>
               District information
             </Typography>
 
@@ -237,12 +237,12 @@ export default function AddDistrictModal({ open, onClose }) {
                 slotProps={{
                   paper: {
                     sx: {
-                      bgcolor: "#2b2b2b",
-                      color: "#fff",
-                      border: "1px solid rgba(255,255,255,0.12)",
+                      bgcolor: "var(--sa-card)",
+                      color: "var(--sa-text)",
+                      border: "1px solid var(--sa-input-border)",
                       "& .MuiAutocomplete-option": {
                         fontSize: 13,
-                        color: "#fff",
+                        color: "var(--sa-text)",
                         '&:hover, &[aria-selected="true"], &.Mui-focused': {
                           bgcolor: "rgba(242,140,24,0.15)",
                         },
@@ -262,7 +262,7 @@ export default function AddDistrictModal({ open, onClose }) {
                       ...params.InputProps,
                       endAdornment: (
                         <>
-                          {locationLoading ? <CircularProgress size={14} sx={{ color: "rgba(255,255,255,0.4)" }} /> : null}
+                          {locationLoading ? <CircularProgress size={14} sx={{ color: "var(--sa-text-muted)" }} /> : null}
                           {params.InputProps.endAdornment}
                         </>
                       ),
@@ -300,7 +300,7 @@ export default function AddDistrictModal({ open, onClose }) {
           </Box>
 
           {error && (
-            <Typography sx={{ fontSize: 12, color: "#f44336", letterSpacing: 0 }}>
+            <Typography sx={{ fontSize: 12, color: "var(--sa-danger-text)", letterSpacing: 0 }}>
               {error}
             </Typography>
           )}
@@ -325,7 +325,7 @@ export default function AddDistrictModal({ open, onClose }) {
               disabled={!agreed || !form.name.trim() || loading}
               sx={{
                 bgcolor: "#f28c18",
-                color: "#fff",
+                color: "var(--sa-text)",
                 fontWeight: 700,
                 letterSpacing: 0.4,
                 fontSize: 11,
@@ -335,10 +335,10 @@ export default function AddDistrictModal({ open, onClose }) {
                 minWidth: 160,
                 boxShadow: "none",
                 "&:hover": { bgcolor: "#e07d10", boxShadow: "none" },
-                "&.Mui-disabled": { bgcolor: "rgba(242,140,24,0.25)", color: "rgba(255,255,255,0.4)" },
+                "&.Mui-disabled": { bgcolor: "rgba(242,140,24,0.25)", color: "var(--sa-text-muted)" },
               }}
             >
-              {loading ? <CircularProgress size={15} sx={{ color: "rgba(255,255,255,0.5)" }} /> : "Create District"}
+              {loading ? <CircularProgress size={15} sx={{ color: "var(--sa-text-muted)" }} /> : "Create district"}
             </Button>
           </Box>
         </Box>

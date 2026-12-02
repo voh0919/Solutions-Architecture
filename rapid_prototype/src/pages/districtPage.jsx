@@ -63,13 +63,9 @@ export default function DistrictPage() {
       {/* District title + section tabs, one header card */}
       <Box sx={{ bgcolor: "var(--sa-card)", borderRadius: 3, boxShadow: "var(--sa-shadow)", overflow: "hidden" }}>
         <Box sx={{ px: { xs: 2.5, md: 4 }, pt: { xs: 2.5, md: 3 }, pb: 1 }}>
-          <Typography sx={{ fontSize: 12, fontWeight: 600, letterSpacing: "0.08em", textTransform: "uppercase", color: "var(--sa-text-muted)" }}>
-            District
-          </Typography>
           <Typography
             component="h1"
             sx={{
-              mt: 0.5,
               color: "var(--sa-text)",
               letterSpacing: "-0.02em",
               fontWeight: 700,

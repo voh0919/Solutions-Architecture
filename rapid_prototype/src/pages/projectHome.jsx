@@ -159,11 +159,9 @@ export default function ProjectHome({ districtSlug, onSelect }) {
             <Typography
               sx={{
                 color: "var(--sa-text-muted)",
-                fontSize: 12,
+                fontSize: 14,
                 fontWeight: 600,
-                letterSpacing: "0.08em",
                 mb: 1.25,
-                textTransform: "uppercase",
               }}
             >
               Location

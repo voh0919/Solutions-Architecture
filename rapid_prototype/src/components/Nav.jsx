@@ -183,7 +183,7 @@ export default function Nav() {
               </SortableContext>
             </DndContext>
 
-            <Tooltip title="Manage Districts" placement="bottom" arrow>
+            <Tooltip title="Manage districts" placement="bottom" arrow>
               <IconButton
                 onClick={() => navigate("/districts")}
                 sx={{

@@ -14,9 +14,9 @@
   --sa-base: #f5f5f3;
   --sa-elevated: #f1f1ef;
   --sa-text: #17181b;
-  --sa-text-dim: rgba(23,24,27,0.72);
-  --sa-text-muted: rgba(23,24,27,0.62);
-  --sa-border: rgba(23,24,27,0.10);
+  --sa-text-dim: #44464b;
+  --sa-text-muted: #5c5e63;
+  --sa-border: #e2e2de;
   --sa-border-dim: rgba(23,24,27,0.06);
   --sa-input-bg: #ffffff;
   --sa-input-border: rgba(23,24,27,0.18);
@@ -34,13 +34,14 @@
   --sa-danger-text: #a8201a;
   --sa-dot: transparent;
   --sa-gradient: none;
-  --sa-shadow: 0 1px 2px rgba(16,24,40,0.05), 0 0 0 1px rgba(23,24,27,0.07);
+  --sa-shadow: 0 0 0 1px #e2e2de;
+  --sa-lift: 0 0 0 1px #e2e2de;
 
   --sheet-bg: #ffffff;
   --sheet-head-bg: #f7f7f6;
-  --sheet-head-text: rgba(23,24,27,0.66);
+  --sheet-head-text: #4a4c51;
   --sheet-text: #17181b;
-  --sheet-border: rgba(23,24,27,0.10);
+  --sheet-border: #e6e6e2;
   --sheet-group-bg: #fafaf9;
   --sheet-edit-bg: rgba(242,140,24,0.06);
   --sheet-row-hover: rgba(23,24,27,0.025);
@@ -75,6 +76,7 @@
   --sa-dot: transparent;
   --sa-gradient: none;
   --sa-shadow: 0 1px 2px rgba(0,0,0,0.4), 0 0 0 1px rgba(255,255,255,0.05);
+  --sa-lift: 0 0 0 1px rgba(255,255,255,0.05);
 
   /* spreadsheet surfaces */
   --sheet-bg: #1b1c1f;

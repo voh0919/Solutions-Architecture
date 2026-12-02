@@ -446,7 +446,7 @@ export default function FacilitiesAudit({ districtSlug, onBack, onNavigateToPre 
             }}
           >
             {importing
-              ? <><CircularProgress size={14} sx={{ color: "#fff", mr: 1 }} />Analyzing…</>
+              ? <><CircularProgress size={14} sx={{ color: "inherit", mr: 1 }} />Analyzing…</>
               : `Analyze ${Object.values(selectedForImport).filter(Boolean).length} Doc${Object.values(selectedForImport).filter(Boolean).length !== 1 ? "s" : ""}`}
           </Button>
         </DialogActions>
@@ -591,7 +591,7 @@ export default function FacilitiesAudit({ districtSlug, onBack, onNavigateToPre 
             disabled={!uploadLink.trim() || !uploadLabel.trim() || uploading}
             sx={{ bgcolor: "var(--sa-btn-dark)", "&:hover": { bgcolor: "var(--sa-btn-dark-hover)" } }}
           >
-            {uploading ? <CircularProgress size={18} sx={{ color: "#fff" }} /> : "Add"}
+            {uploading ? <CircularProgress size={18} sx={{ color: "inherit" }} /> : "Add"}
           </Button>
         </DialogActions>
       </Dialog>

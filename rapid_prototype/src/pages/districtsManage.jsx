@@ -331,9 +331,9 @@ export default function DistrictsManage() {
         onClose={closeAdd}
         maxWidth="sm"
         fullWidth
-        PaperProps={{ sx: { borderRadius: 3, bgcolor: "var(--sa-base)" } }}
+        PaperProps={{ sx: { borderRadius: 3, bgcolor: "var(--sa-card)" } }}
       >
-        <Box sx={{ bgcolor: "var(--sa-card-header)", px: 3, py: 2.5, display: "flex", alignItems: "center", gap: 1.5 }}>
+        <Box sx={{ bgcolor: "var(--sa-card)", borderBottom: "1px solid var(--sa-border)", px: 3, py: 2.25, display: "flex", alignItems: "center", gap: 1.5 }}>
           <DomainAddIcon sx={{ color: "var(--sa-accent-text)", fontSize: 22, flexShrink: 0 }} />
           <Typography sx={{ color: "var(--sa-text)", fontWeight: 600, fontSize: 18, letterSpacing: "-0.01em" }}>
             New district
@@ -432,15 +432,15 @@ export default function DistrictsManage() {
               type="submit"
               variant="contained"
               disabled={adding || !newName.trim()}
-              startIcon={adding ? <CircularProgress size={14} sx={{ color: "rgba(255,255,255,0.7)" }} /> : <AddIcon />}
+              startIcon={adding ? <CircularProgress size={14} sx={{ color: "inherit" }} /> : <AddIcon />}
               sx={{
                 bgcolor: "#f28c18", color: "var(--sa-on-accent)", fontWeight: 700, letterSpacing: 0.4, px: 3,
                 boxShadow: "none",
                 "&:hover": { bgcolor: "#e07d10", boxShadow: "none" },
-                "&.Mui-disabled": { bgcolor: "rgba(242,140,24,0.25)", color: "rgba(255,255,255,0.4)" },
+                "&.Mui-disabled": { bgcolor: "var(--sa-hover-strong)", color: "var(--sa-text-muted)" },
               }}
             >
-              {adding ? "Creating…" : "Create District"}
+              {adding ? "Creating…" : "Create district"}
             </Button>
           </Box>
         </Box>
@@ -536,7 +536,7 @@ export default function DistrictsManage() {
         onClose={() => { setDlAnchor(null); setDlSlug(null); }}
         PaperProps={{ sx: {
           borderRadius: 2, minWidth: 280,
-          bgcolor: "var(--sa-base)", color: "var(--sa-text)",
+          bgcolor: "var(--sa-card)", color: "var(--sa-text)",
           border: "1px solid var(--sa-border)",
         }}}
       >
@@ -600,9 +600,9 @@ export default function DistrictsManage() {
         onClose={() => !editSaving && closeEdit()}
         maxWidth="sm"
         fullWidth
-        PaperProps={{ sx: { borderRadius: 3, bgcolor: "var(--sa-base)" } }}
+        PaperProps={{ sx: { borderRadius: 3, bgcolor: "var(--sa-card)" } }}
       >
-        <Box sx={{ bgcolor: "var(--sa-card-header)", px: 3, py: 2.5, display: "flex", alignItems: "center", gap: 2 }}>
+        <Box sx={{ bgcolor: "var(--sa-card)", borderBottom: "1px solid var(--sa-border)", px: 3, py: 2.25, display: "flex", alignItems: "center", gap: 2 }}>
           <EditIcon sx={{ color: "var(--sa-accent-text)", fontSize: 26, flexShrink: 0 }} />
           <Typography sx={{ color: "var(--sa-text)", fontWeight: 700, fontSize: 17, letterSpacing: 0.4, flex: 1 }}>
             Edit district
@@ -652,12 +652,12 @@ export default function DistrictsManage() {
               type="submit"
               variant="contained"
               disabled={editSaving || !editName.trim()}
-              startIcon={editSaving ? <CircularProgress size={14} sx={{ color: "rgba(255,255,255,0.7)" }} /> : <SaveIcon />}
+              startIcon={editSaving ? <CircularProgress size={14} sx={{ color: "inherit" }} /> : <SaveIcon />}
               sx={{
                 bgcolor: "#f28c18", color: "var(--sa-on-accent)", fontWeight: 700, letterSpacing: 0.4, px: 3,
                 boxShadow: "none",
                 "&:hover": { bgcolor: "#e07d10", boxShadow: "none" },
-                "&.Mui-disabled": { bgcolor: "rgba(242,140,24,0.25)", color: "rgba(255,255,255,0.4)" },
+                "&.Mui-disabled": { bgcolor: "var(--sa-hover-strong)", color: "var(--sa-text-muted)" },
               }}
             >
               {editSaving ? "Saving…" : "Save"}
@@ -672,7 +672,7 @@ export default function DistrictsManage() {
         onClose={() => !deleting && closeDelete()}
         maxWidth="sm"
         fullWidth
-        PaperProps={{ sx: { borderRadius: 3, bgcolor: "var(--sa-base)", display: "flex", flexDirection: "column", maxHeight: "90vh" } }}
+        PaperProps={{ sx: { borderRadius: 3, bgcolor: "var(--sa-card)", display: "flex", flexDirection: "column", maxHeight: "90vh" } }}
       >
         {/* Warning header — always red, never themed */}
         <Box sx={{ bgcolor: "rgba(211,47,47,0.12)", borderBottom: "1px solid rgba(211,47,47,0.35)", px: 3, py: 2.5, display: "flex", alignItems: "center", gap: 2 }}>
@@ -756,15 +756,15 @@ export default function DistrictsManage() {
               variant="contained"
               onClick={handleDelete}
               disabled={!deleteEnabled}
-              startIcon={deleting ? <CircularProgress size={14} sx={{ color: "#fff" }} /> : <DeleteForeverIcon />}
+              startIcon={deleting ? <CircularProgress size={14} sx={{ color: "inherit" }} /> : <DeleteForeverIcon />}
               sx={{
                 bgcolor: "#b00020", color: "#fff", fontWeight: 700, letterSpacing: 0.4, px: 3,
                 boxShadow: "none",
                 "&:hover": { bgcolor: "#d32f2f", boxShadow: "none" },
-                "&.Mui-disabled": { bgcolor: "rgba(176,0,32,0.25)", color: "rgba(255,255,255,0.25)" },
+                "&.Mui-disabled": { bgcolor: "var(--sa-hover-strong)", color: "var(--sa-text-muted)" },
               }}
             >
-              {deleting ? "Deleting…" : "Permanently Delete"}
+              {deleting ? "Deleting…" : "Permanently delete"}
             </Button>
           </Box>
         </Box>
