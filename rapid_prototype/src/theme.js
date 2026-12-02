@@ -1,6 +1,9 @@
 import { createTheme } from "@mui/material/styles";
 
-const FONT = '"Inter", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
+// Archivo: a grotesque with a width axis. Headings run semi-condensed, like the
+// lettering on a drawing sheet; body text stays at normal width.
+const FONT = '"Archivo", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
+const DISPLAY = { fontStretch: "87.5%" };
 const ORANGE = "#f28c18";
 
 // One theme for the whole app. Colors that change with light/dark mode come
@@ -26,10 +29,10 @@ export function buildTheme(mode = "light") {
     typography: {
       fontFamily: FONT,
       fontWeightMedium: 500,
-      h1: { fontWeight: 700, letterSpacing: "-0.02em" },
-      h2: { fontWeight: 700, letterSpacing: "-0.02em" },
-      h3: { fontWeight: 700, letterSpacing: "-0.015em" },
-      h4: { fontWeight: 700, letterSpacing: "-0.015em" },
+      h1: { ...DISPLAY, fontWeight: 700, letterSpacing: "-0.02em" },
+      h2: { ...DISPLAY, fontWeight: 700, letterSpacing: "-0.02em" },
+      h3: { ...DISPLAY, fontWeight: 700, letterSpacing: "-0.015em" },
+      h4: { ...DISPLAY, fontWeight: 700, letterSpacing: "-0.015em" },
       h5: { fontWeight: 600, letterSpacing: "-0.01em" },
       h6: { fontWeight: 600, letterSpacing: "-0.005em" },
       button: { fontWeight: 600, letterSpacing: 0, textTransform: "none" },

@@ -1,7 +1,6 @@
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
-import LocationOnOutlinedIcon from "@mui/icons-material/LocationOnOutlined";
 import { useDistricts } from "../hooks/useDistricts";
 
 function genericBlurb(name) {
@@ -66,35 +65,13 @@ export default function ProjectHome({ districtSlug, onSelect }) {
         }}
       >
         <Box sx={{ color: "var(--sa-text)" }}>
-          <Typography sx={{ fontSize: 18, fontWeight: 600, letterSpacing: "-0.01em" }}>
+          <Typography component="h2" className="sa-display" sx={{ fontSize: 20, fontWeight: 700, letterSpacing: "-0.01em" }}>
             District overview
           </Typography>
 
-          {info.location && (
-            <Box sx={{ display: "flex", alignItems: "center", gap: 0.75, mt: 1, color: "var(--sa-text-muted)" }}>
-              <LocationOnOutlinedIcon sx={{ fontSize: 16 }} />
-              <Typography sx={{ fontSize: 14 }}>{info.location}</Typography>
-            </Box>
-          )}
-
-          {(info.studentCount || info.gradeRange) && (
-            <Box sx={{ display: "flex", gap: 1, mt: 2, flexWrap: "wrap" }}>
-              {info.gradeRange && (
-                <Box sx={{ px: 1.25, py: 0.5, borderRadius: 999, bgcolor: "var(--sa-accent-soft)", color: "var(--sa-accent-text)", fontSize: 13, fontWeight: 600 }}>
-                  Grades {info.gradeRange}
-                </Box>
-              )}
-              {info.studentCount && (
-                <Box sx={{ px: 1.25, py: 0.5, borderRadius: 999, bgcolor: "var(--sa-hover-strong)", color: "var(--sa-text-dim)", fontSize: 13, fontWeight: 500 }}>
-                  {info.studentCount} students
-                </Box>
-              )}
-            </Box>
-          )}
-
           <Typography
             sx={{
-              mt: 2.5,
+              mt: 1,
               color: "var(--sa-text-dim)",
               fontSize: 15,
               lineHeight: 1.65,
@@ -115,16 +92,17 @@ export default function ProjectHome({ districtSlug, onSelect }) {
               }}
             >
               {[
-                { key: "facilities", label: "Facilities Audit",  desc: "Building condition assessments and inspection findings" },
-                { key: "pre",        label: "Pre-Referendum",    desc: "Project scope, cost estimates, and referendum planning" },
-                { key: "post",       label: "Post-Referendum",   desc: "Construction progress and final reported costs" },
-              ].map(({ key, label, desc }) => (
+                { key: "facilities", step: 1, label: "Facilities audit", desc: "Building condition assessments and inspection findings" },
+                { key: "pre",        step: 2, label: "Pre-referendum",   desc: "Project scope, cost estimates, and referendum planning" },
+                { key: "post",       step: 3, label: "Post-referendum",  desc: "Construction progress and final reported costs" },
+              ].map(({ key, step, label, desc }) => (
                 <Box
                   key={key}
                   onClick={() => onSelect(key)}
                   role="button"
                   tabIndex={0}
                   onKeyDown={(e) => e.key === "Enter" && onSelect(key)}
+                  aria-label={`Step ${step}: ${label}`}
                   sx={{
                     cursor: "pointer",
                     borderRadius: 2.5,
@@ -133,13 +111,23 @@ export default function ProjectHome({ districtSlug, onSelect }) {
                     py: 1.75,
                     display: "flex",
                     alignItems: "center",
-                    justifyContent: "space-between",
                     gap: 2,
                     transition: "border-color 150ms ease, background-color 150ms ease",
                     "&:hover": { borderColor: "#f28c18", bgcolor: "var(--sa-accent-soft)", "& .goArrow": { color: "var(--sa-accent-text)", transform: "translateX(2px)" } },
                   }}
                 >
-                  <Box>
+                  <Box
+                    aria-hidden="true"
+                    sx={{
+                      width: 26, height: 26, borderRadius: "50%", flexShrink: 0,
+                      display: "grid", placeItems: "center",
+                      border: "1px solid var(--sa-input-border)",
+                      fontSize: 13, fontWeight: 700, color: "var(--sa-text-dim)", fontVariantNumeric: "tabular-nums",
+                    }}
+                  >
+                    {step}
+                  </Box>
+                  <Box sx={{ flex: 1, minWidth: 0 }}>
                     <Typography sx={{ fontWeight: 600, fontSize: 15, color: "var(--sa-text)" }}>
                       {label}
                     </Typography>
@@ -156,16 +144,6 @@ export default function ProjectHome({ districtSlug, onSelect }) {
 
         {info.location && (
           <Box>
-            <Typography
-              sx={{
-                color: "var(--sa-text-muted)",
-                fontSize: 14,
-                fontWeight: 600,
-                mb: 1.25,
-              }}
-            >
-              Location
-            </Typography>
             <GoogleMapEmbed query={info.location} />
           </Box>
         )}

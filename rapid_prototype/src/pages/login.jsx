@@ -57,7 +57,7 @@ export default function Login() {
           alt="Solutions Architecture"
           sx={{ height: 30, display: "block", mx: "auto", mb: 3, filter: mode === "dark" ? "brightness(0) invert(1)" : "none", opacity: mode === "dark" ? 0.92 : 1 }}
         />
-        <Typography component="h1" sx={{ textAlign: "center", fontWeight: 700, fontSize: 22, letterSpacing: "-0.015em" }}>
+        <Typography component="h1" className="sa-display" sx={{ textAlign: "center", fontWeight: 700, fontSize: 22, letterSpacing: "-0.015em" }}>
           Log in
         </Typography>
         <Typography sx={{ textAlign: "center", color: "text.secondary", fontSize: 14, mt: 0.75, mb: 2 }}>

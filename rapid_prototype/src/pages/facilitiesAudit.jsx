@@ -215,7 +215,7 @@ export default function FacilitiesAudit({ districtSlug, onBack, onNavigateToPre 
         }}
       >
         <Box>
-          <Typography component="h2" sx={{ color: "var(--sa-text)", letterSpacing: "-0.015em", fontWeight: 600, fontSize: { xs: 20, md: 22 } }}>
+          <Typography component="h2" className="sa-display" sx={{ color: "var(--sa-text)", letterSpacing: "-0.015em", fontWeight: 600, fontSize: { xs: 20, md: 22 } }}>
             Facilities Audit
           </Typography>
           <Typography sx={{ mt: 0.5, color: "var(--sa-text-muted)", fontSize: 13 }}>
